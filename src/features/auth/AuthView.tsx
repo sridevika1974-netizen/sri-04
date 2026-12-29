@@ -140,7 +140,7 @@ export function AuthView({
         : email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) ||
           'Maya Tremblay';
 
-    const backendState =
+    const result =
       mode === 'register'
         ? await registerUserApi({
             fullName: derivedName,
@@ -155,8 +155,24 @@ export function AuthView({
             province,
           });
 
+    if (result.error) {
+      setErrors({
+        email:
+          result.error === 'Invalid credentials'
+            ? isEn
+              ? 'Incorrect password for this account.'
+              : 'Mot de passe incorrect pour ce compte.'
+            : result.error === 'Account already exists'
+            ? isEn
+              ? 'An account with this email already exists.'
+              : 'Un compte avec ce courriel existe déjà.'
+            : result.error,
+      });
+      return;
+    }
+
     onAuthenticated(
-      backendState?.user ?? {
+      result.data?.user ?? {
         fullName: derivedName,
         email: email.trim(),
         province,
@@ -165,7 +181,7 @@ export function AuthView({
   };
 
   const handleDemoLogin = async () => {
-    const backendState = await loginUserApi({
+    const result = await loginUserApi({
       email: 'maya.tremblay@canada.ca',
       fullName: 'Maya Tremblay',
       province: 'Ontario (ON)',
@@ -173,7 +189,7 @@ export function AuthView({
     });
 
     onAuthenticated(
-      backendState?.user ?? {
+      result.data?.user ?? {
         fullName: 'Maya Tremblay',
         email: 'maya.tremblay@canada.ca',
         province: 'Ontario (ON)',

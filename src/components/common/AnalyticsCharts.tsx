@@ -71,7 +71,17 @@ export function UserActivityStats({
   // SVG Donut calculation (r=32, circumference ≈ 201.06)
   const radius = 32;
   const circumference = 2 * Math.PI * radius;
-  let cumulativePct = 0;
+  const segmentsWithOffsets = CATEGORY_SEGMENTS.reduce<
+    Array<(typeof CATEGORY_SEGMENTS)[number] & { offset: number; dash: number }>
+  >((acc, seg) => {
+    const prevPct = acc.reduce((sum, item) => sum + item.pct, 0);
+    acc.push({
+      ...seg,
+      dash: (seg.pct / 100) * circumference,
+      offset: -((prevPct / 100) * circumference),
+    });
+    return acc;
+  }, []);
 
   return (
     <section className="space-y-3">
@@ -162,11 +172,7 @@ export function UserActivityStats({
 
           <div className="flex items-center gap-2 my-1">
             <svg viewBox="0 0 84 84" className="w-16 h-16 -rotate-90 shrink-0">
-              {CATEGORY_SEGMENTS.map((seg) => {
-                const dash = (seg.pct / 100) * circumference;
-                const offset = -((cumulativePct / 100) * circumference);
-                cumulativePct += seg.pct;
-                return (
+              {segmentsWithOffsets.map((seg) => (
                   <circle
                     key={seg.labelEn}
                     cx="42"
@@ -175,12 +181,11 @@ export function UserActivityStats({
                     fill="transparent"
                     stroke={seg.color}
                     strokeWidth="10"
-                    strokeDasharray={`${dash} ${circumference}`}
-                    strokeDashoffset={offset}
+                    strokeDasharray={`${seg.dash} ${circumference}`}
+                    strokeDashoffset={seg.offset}
                     strokeLinecap="round"
                   />
-                );
-              })}
+              ))}
             </svg>
 
             <div className="space-y-1 min-w-0 flex-1">
