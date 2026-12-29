@@ -12,8 +12,11 @@ import {
   Gift,
   Briefcase,
   Zap,
+  GitCompareArrows,
+  Check,
 } from 'lucide-react';
 import { GOV_SERVICES } from '../../data/mockGovData';
+import { ServiceCompareModal } from './ServiceCompareModal';
 import type { GovService, Language, ServiceCategory } from '../../types/civicard';
 
 interface ServicesViewProps {
@@ -75,6 +78,21 @@ export function ServicesView({
   const [category, setCategory] = useState<ServiceCategory>('all');
   const [submittedIds, setSubmittedIds] = useState<Record<string, boolean>>({});
   const [manualService, setManualService] = useState<GovService | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [isComparing, setIsComparing] = useState(false);
+
+  const compareServices = useMemo(
+    () => GOV_SERVICES.filter((s) => compareIds.includes(s.id)),
+    [compareIds]
+  );
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
 
   const activeService = useMemo(() => {
     if (manualService) return manualService;
@@ -108,19 +126,39 @@ export function ServicesView({
 
   return (
     <div className="p-4 space-y-4 relative z-10">
-      <div>
-        <h1 className="font-display text-lg font-extrabold tracking-tight">
-          {isEn ? 'Government Services' : 'Services gouvernementaux'}
-        </h1>
-        <p
-          className={`text-xs ${
-            darkMode ? 'text-slate-400' : 'text-slate-500'
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h1 className="font-display text-lg font-extrabold tracking-tight">
+            {isEn ? 'Government Services' : 'Services gouvernementaux'}
+          </h1>
+          <p
+            className={`text-xs ${
+              darkMode ? 'text-slate-400' : 'text-slate-500'
+            }`}
+          >
+            {isEn
+              ? 'Federal & provincial e-services via Canada.ca'
+              : 'Services fédéraux et provinciaux via Canada.ca'}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            if (compareIds.length < 2) {
+              setCompareIds(['cra-tax', 'passport-renew']);
+            }
+            setIsComparing(true);
+          }}
+          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+            darkMode
+              ? 'bg-white/10 hover:bg-white/15 text-slate-200 ring-1 ring-white/15'
+              : 'bg-white/85 hover:bg-white text-indigo-600 ring-1 ring-indigo-200 shadow-xs'
           }`}
         >
-          {isEn
-            ? 'Federal & provincial e-services via Canada.ca'
-            : 'Services fédéraux et provinciaux via Canada.ca'}
-        </p>
+          <GitCompareArrows className="w-3.5 h-3.5" />
+          {isEn ? 'Compare' : 'Comparer'}
+        </button>
       </div>
 
       {/* Glass Search Bar */}
@@ -241,23 +279,32 @@ export function ServicesView({
                       </span>
 
                       <div className="flex items-center gap-1.5">
-                        <span
-                          className={`font-bold px-2 py-0.5 rounded-full ${
-                            isSubmitted
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25'
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleCompare(svc.id);
+                          }}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer ${
+                            compareIds.includes(svc.id)
+                              ? 'bg-indigo-600 text-white shadow-xs'
                               : darkMode
-                              ? 'bg-white/10 text-slate-200'
-                              : 'bg-slate-100 text-slate-700'
+                              ? 'bg-white/10 text-slate-300 hover:bg-white/15'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                           }`}
                         >
-                          {isSubmitted
-                            ? isEn
-                              ? 'Started'
-                              : 'Lancée'
-                            : isEn
-                            ? svc.statusEn
-                            : svc.statusFr}
-                        </span>
+                          {compareIds.includes(svc.id) ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              {isEn ? 'Added' : 'Ajouté'}
+                            </>
+                          ) : (
+                            <>
+                              <GitCompareArrows className="w-3 h-3" />
+                              {isEn ? 'Compare' : 'Comparer'}
+                            </>
+                          )}
+                        </button>
 
                         <button
                           type="button"
@@ -288,6 +335,62 @@ export function ServicesView({
           })
         )}
       </div>
+
+      {/* Floating Compare Bar */}
+      {compareIds.length > 0 && (
+        <div
+          className={`sticky bottom-2 z-20 rounded-2xl p-2.5 border backdrop-blur-xl flex items-center justify-between gap-2 shadow-lg ${
+            darkMode
+              ? 'bg-slate-900/90 border-indigo-400/30 text-slate-100'
+              : 'bg-white/95 border-indigo-200 text-slate-900'
+          }`}
+        >
+          <span className="text-xs font-bold pl-1">
+            {compareIds.length}/3{' '}
+            {isEn ? 'selected' : 'sélectionnés'}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="px-2.5 py-1 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+            >
+              {isEn ? 'Clear' : 'Effacer'}
+            </button>
+            <button
+              type="button"
+              disabled={compareIds.length < 2}
+              onClick={() => setIsComparing(true)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                compareIds.length >= 2
+                  ? 'bg-gradient-to-r from-indigo-600 to-rose-600 text-white shadow-md cursor-pointer'
+                  : 'bg-slate-200 dark:bg-white/10 text-slate-400 cursor-not-allowed'
+              }`}
+            >
+              {compareIds.length >= 2
+                ? isEn
+                  ? 'Compare Now'
+                  : 'Comparer'
+                : isEn
+                ? 'Pick 1 more'
+                : '+1 requis'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Side-by-Side Comparison Modal */}
+      {isComparing && compareServices.length >= 2 && (
+        <ServiceCompareModal
+          services={compareServices}
+          language={language}
+          darkMode={darkMode}
+          onClose={() => setIsComparing(false)}
+          onRemoveService={(id) =>
+            setCompareIds((prev) => prev.filter((item) => item !== id))
+          }
+        />
+      )}
 
       {/* Interactive Service Action Sheet */}
       {activeService && (
