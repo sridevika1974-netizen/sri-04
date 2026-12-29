@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { MobilePhoneShell } from './components/layout/MobilePhoneShell';
 import { TopHeader } from './components/layout/TopHeader';
 import { BottomNav } from './components/layout/BottomNav';
+import { SidebarDrawer } from './components/layout/SidebarDrawer';
 import { SplashScreen } from './components/layout/SplashScreen';
 import { HomeView } from './features/home/HomeView';
 import { WalletView } from './features/wallet/WalletView';
@@ -29,6 +30,7 @@ export function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [showCitizenForm, setShowCitizenForm] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
     try {
@@ -137,6 +139,7 @@ export function App() {
         onToggleLanguage={() => setLanguage((l) => (l === 'en' ? 'fr' : 'en'))}
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onOpenMenu={authUser ? () => setSidebarOpen(true) : undefined}
       />
 
       {!authUser ? (
@@ -158,6 +161,9 @@ export function App() {
                 citizenName={authUser.fullName}
                 citizenProvince={authUser.province}
                 favoriteIds={favoriteIds}
+                comparisonsCount={savedComparisons.length}
+                readNoticesCount={notifications.filter((n) => n.read).length}
+                totalNoticesCount={notifications.length}
                 onToggleFavorite={handleToggleFavorite}
                 onNavigate={setActiveTab}
                 onOpenQuickService={handleOpenQuickService}
@@ -242,6 +248,27 @@ export function App() {
             unreadCount={unreadCount}
             language={language}
             darkMode={darkMode}
+          />
+
+          <SidebarDrawer
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            unreadCount={unreadCount}
+            language={language}
+            onToggleLanguage={() =>
+              setLanguage((l) => (l === 'en' ? 'fr' : 'en'))
+            }
+            darkMode={darkMode}
+            onToggleDarkMode={() => setDarkMode((d) => !d)}
+            citizenName={authUser.fullName}
+            citizenProvince={authUser.province}
+            onOpenCitizenForm={() => setShowCitizenForm(true)}
+            onSignOut={() => {
+              setSidebarOpen(false);
+              setAuthUser(null);
+            }}
           />
         </>
       )}

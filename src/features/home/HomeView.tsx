@@ -22,6 +22,7 @@ import {
   filterGovServices,
 } from '../../data/mockGovData';
 import { SmartSearchBar } from '../../components/common/SmartSearchBar';
+import { UserActivityStats } from '../../components/common/AnalyticsCharts';
 import type { Language, ServiceCategory, TabId } from '../../types/civicard';
 
 interface HomeViewProps {
@@ -29,10 +30,13 @@ interface HomeViewProps {
   darkMode: boolean;
   citizenName: string;
   citizenProvince: string;
+  favoriteIds: string[];
+  comparisonsCount: number;
+  readNoticesCount: number;
+  totalNoticesCount: number;
   onNavigate: (tab: TabId) => void;
   onOpenQuickService: (serviceId: string) => void;
   onOpenCitizenForm: () => void;
-  favoriteIds: string[];
   onToggleFavorite: (id: string) => void;
 }
 
@@ -82,10 +86,13 @@ export function HomeView({
   darkMode,
   citizenName,
   citizenProvince,
+  favoriteIds,
+  comparisonsCount,
+  readNoticesCount,
+  totalNoticesCount,
   onNavigate,
   onOpenQuickService,
   onOpenCitizenForm,
-  favoriteIds,
   onToggleFavorite,
 }: HomeViewProps) {
   const isEn = language === 'en';
@@ -380,6 +387,16 @@ export function HomeView({
           )}
         </div>
       </section>
+
+      {/* User Activity & Service Analytics Charts */}
+      <UserActivityStats
+        language={language}
+        darkMode={darkMode}
+        favoritesCount={favoriteIds.length}
+        comparisonsCount={comparisonsCount}
+        readNoticesCount={readNoticesCount}
+        totalNoticesCount={totalNoticesCount}
+      />
 
       {/* Upcoming Federal Deposits */}
       <section>

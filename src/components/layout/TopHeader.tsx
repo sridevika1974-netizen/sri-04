@@ -1,4 +1,4 @@
-import { Moon, Sun, Globe } from 'lucide-react';
+import { Moon, Sun, Globe, Menu } from 'lucide-react';
 import { MapleLeafIcon } from '../common/MapleLeafIcon';
 import type { Language } from '../../types/civicard';
 
@@ -7,6 +7,7 @@ interface TopHeaderProps {
   onToggleLanguage: () => void;
   darkMode: boolean;
   onToggleDarkMode: () => void;
+  onOpenMenu?: () => void;
 }
 
 export function TopHeader({
@@ -14,6 +15,7 @@ export function TopHeader({
   onToggleLanguage,
   darkMode,
   onToggleDarkMode,
+  onOpenMenu,
 }: TopHeaderProps) {
   return (
     <header
@@ -23,8 +25,23 @@ export function TopHeader({
           : 'bg-white/65 border-white/70 shadow-xs shadow-indigo-950/5'
       }`}
     >
-      {/* Brand */}
-      <div className="flex items-center gap-2.5">
+      {/* Brand + Optional Sidebar Trigger */}
+      <div className="flex items-center gap-2">
+        {onOpenMenu && (
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label={language === 'en' ? 'Open navigation menu' : 'Ouvrir le menu'}
+            className={`p-2 rounded-xl backdrop-blur-md transition-all duration-200 active:scale-90 cursor-pointer ${
+              darkMode
+                ? 'bg-white/10 hover:bg-white/15 text-slate-100 ring-1 ring-white/15'
+                : 'bg-white/80 hover:bg-white text-slate-700 ring-1 ring-slate-200/80 shadow-xs'
+            }`}
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        )}
+
         <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/35 ring-1 ring-white/30">
           <MapleLeafIcon className="w-5 h-5" />
         </div>

@@ -299,6 +299,45 @@ export function ServiceCompareModal({
             })}
           </div>
 
+          {/* Visual Multi-Metric Comparison Chart */}
+          <div
+            className={`rounded-2xl p-3 border space-y-2.5 ${
+              darkMode
+                ? 'bg-white/5 border-white/10'
+                : 'bg-slate-50/90 border-slate-200/80'
+            }`}
+          >
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              {isEn ? 'Overall Efficiency Chart' : 'Graphique d’efficacité'}
+            </p>
+            {services.map((svc) => {
+              const speed = getSpeedScore(svc.estimatedTime);
+              const simplicity = Math.max(25, 100 - svc.requiredDocsEn.length * 18);
+              const overall = Math.round((speed + simplicity) / 2);
+              const grad = CATEGORY_GRADIENTS[svc.category];
+              return (
+                <div key={`chart-${svc.id}`} className="space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-bold">
+                    <span className="truncate pr-2">
+                      {isEn ? svc.titleEn : svc.titleFr}
+                    </span>
+                    <span className="shrink-0 text-rose-500">{overall}%</span>
+                  </div>
+                  <div
+                    className={`w-full h-2 rounded-full overflow-hidden ${
+                      darkMode ? 'bg-white/10' : 'bg-slate-200/80'
+                    }`}
+                  >
+                    <div
+                      className={`h-full rounded-full bg-gradient-to-r ${grad} transition-all duration-500`}
+                      style={{ width: `${overall}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           {/* Attribute Comparison Rows with Visual Bars */}
           {visibleRows.map((row) => (
             <div

@@ -9,6 +9,19 @@ interface BottomNavProps {
   darkMode: boolean;
 }
 
+const TABS: {
+  id: TabId;
+  labelEn: string;
+  labelFr: string;
+  icon: typeof Home;
+}[] = [
+  { id: 'home', labelEn: 'Home', labelFr: 'Accueil', icon: Home },
+  { id: 'wallet', labelEn: 'Wallet', labelFr: 'Portefeuille', icon: Wallet },
+  { id: 'services', labelEn: 'Services', labelFr: 'Services', icon: Grid2x2 },
+  { id: 'inbox', labelEn: 'Inbox', labelFr: 'Boîte', icon: Bell },
+  { id: 'profile', labelEn: 'Profile', labelFr: 'Profil', icon: User },
+];
+
 export function BottomNav({
   activeTab,
   onSelectTab,
@@ -16,18 +29,10 @@ export function BottomNav({
   language,
   darkMode,
 }: BottomNavProps) {
-  const tabs: {
-    id: TabId;
-    labelEn: string;
-    labelFr: string;
-    icon: typeof Home;
-  }[] = [
-    { id: 'home', labelEn: 'Home', labelFr: 'Accueil', icon: Home },
-    { id: 'wallet', labelEn: 'Wallet', labelFr: 'Portefeuille', icon: Wallet },
-    { id: 'services', labelEn: 'Services', labelFr: 'Services', icon: Grid2x2 },
-    { id: 'inbox', labelEn: 'Inbox', labelFr: 'Boîte', icon: Bell },
-    { id: 'profile', labelEn: 'Profile', labelFr: 'Profil', icon: User },
-  ];
+  const activeIndex = Math.max(
+    0,
+    TABS.findIndex((t) => t.id === activeTab)
+  );
 
   return (
     <div
@@ -39,13 +44,23 @@ export function BottomNav({
     >
       <nav
         aria-label="Mobile Navigation"
-        className={`flex items-center justify-around rounded-2xl p-1 backdrop-blur-xl ${
+        className={`relative grid grid-cols-5 items-center rounded-2xl p-1 backdrop-blur-xl ${
           darkMode
             ? 'bg-white/5 ring-1 ring-white/10'
-            : 'bg-white/80 ring-1 ring-slate-200/70 shadow-sm shadow-indigo-950/5'
+            : 'bg-white/85 ring-1 ring-slate-200/70 shadow-sm shadow-indigo-950/5'
         }`}
       >
-        {tabs.map((tab) => {
+        {/* Sliding Active Pill Indicator */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 shadow-md shadow-rose-500/30 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            width: 'calc((100% - 0.5rem) / 5)',
+            transform: `translateX(${activeIndex * 100}%)`,
+          }}
+        />
+
+        {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
@@ -53,9 +68,9 @@ export function BottomNav({
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id)}
-              className={`relative flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`relative z-10 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all duration-200 active:scale-92 cursor-pointer ${
                 isActive
-                  ? 'bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/30'
+                  ? 'text-white'
                   : darkMode
                   ? 'text-slate-400 hover:text-slate-200'
                   : 'text-slate-500 hover:text-slate-800'
@@ -63,16 +78,18 @@ export function BottomNav({
             >
               <div className="relative">
                 <Icon
-                  className={`w-4 h-4 transition-transform ${
-                    isActive ? 'scale-110 stroke-[2.3]' : 'stroke-[1.9]'
+                  className={`w-4 h-4 transition-all duration-300 ${
+                    isActive
+                      ? 'scale-110 -translate-y-0.5 stroke-[2.3]'
+                      : 'stroke-[1.9]'
                   }`}
                 />
                 {tab.id === 'inbox' && unreadCount > 0 && (
                   <span
-                    className={`absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-bold flex items-center justify-center shadow-xs ${
+                    className={`absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-bold flex items-center justify-center shadow-xs transition-transform duration-200 ${
                       isActive
-                        ? 'bg-white text-rose-600'
-                        : 'bg-gradient-to-r from-rose-500 to-pink-600 text-white'
+                        ? 'bg-white text-rose-600 scale-105'
+                        : 'bg-gradient-to-r from-rose-500 to-pink-600 text-white animate-pulse'
                     }`}
                   >
                     {unreadCount}
@@ -80,7 +97,7 @@ export function BottomNav({
                 )}
               </div>
               <span
-                className={`text-[10px] mt-0.5 tracking-tight ${
+                className={`text-[10px] mt-0.5 tracking-tight transition-all duration-200 ${
                   isActive ? 'font-bold' : 'font-medium'
                 }`}
               >
