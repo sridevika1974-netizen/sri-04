@@ -1,0 +1,95 @@
+import { useState } from 'react';
+import { MobilePhoneShell } from './components/layout/MobilePhoneShell';
+import { TopHeader } from './components/layout/TopHeader';
+import { BottomNav } from './components/layout/BottomNav';
+import { HomeView } from './features/home/HomeView';
+import { WalletView } from './features/wallet/WalletView';
+import { ServicesView } from './features/services/ServicesView';
+import { InboxView } from './features/inbox/InboxView';
+import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
+import type { GovNotification, Language, TabId } from './types/civicard';
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<TabId>('home');
+  const [language, setLanguage] = useState<Language>('en');
+  const [darkMode, setDarkMode] = useState(false);
+  const [notifications, setNotifications] = useState<GovNotification[]>(
+    INITIAL_NOTIFICATIONS
+  );
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const handleOpenQuickService = (serviceId: string) => {
+    setSelectedServiceId(serviceId);
+    setActiveTab('services');
+  };
+
+  const handleMarkRead = (id: string) => {
+    setNotifications((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, read: true } : item))
+    );
+  };
+
+  const handleMarkAllRead = () => {
+    setNotifications((prev) => prev.map((item) => ({ ...item, read: true })));
+  };
+
+  return (
+    <MobilePhoneShell darkMode={darkMode}>
+      <TopHeader
+        language={language}
+        onToggleLanguage={() => setLanguage((l) => (l === 'en' ? 'fr' : 'en'))}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+      />
+
+      <main className="flex-1 overflow-y-auto no-scrollbar relative">
+        {activeTab === 'home' && (
+          <HomeView
+            language={language}
+            darkMode={darkMode}
+            onNavigate={setActiveTab}
+            onOpenQuickService={handleOpenQuickService}
+          />
+        )}
+
+        {activeTab === 'wallet' && (
+          <WalletView language={language} darkMode={darkMode} />
+        )}
+
+        {activeTab === 'services' && (
+          <ServicesView
+            language={language}
+            darkMode={darkMode}
+            initialServiceId={selectedServiceId}
+            onClearInitialService={() => setSelectedServiceId(null)}
+          />
+        )}
+
+        {activeTab === 'inbox' && (
+          <InboxView
+            language={language}
+            darkMode={darkMode}
+            notifications={notifications}
+            onMarkRead={handleMarkRead}
+            onMarkAllRead={handleMarkAllRead}
+            onTriggerPassportRenewal={() =>
+              handleOpenQuickService('passport-renew')
+            }
+          />
+        )}
+      </main>
+
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        unreadCount={unreadCount}
+        language={language}
+        darkMode={darkMode}
+      />
+    </MobilePhoneShell>
+  );
+}
+
+export default App;

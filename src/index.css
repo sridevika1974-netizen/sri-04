@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ca-red: #d80621;
+    --ca-red-dark: #a60419;
+  }
+
+  /* Hide scrollbars inside mobile screen while preserving scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
