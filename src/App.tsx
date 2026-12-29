@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { MobilePhoneShell } from './components/layout/MobilePhoneShell';
 import { TopHeader } from './components/layout/TopHeader';
 import { BottomNav } from './components/layout/BottomNav';
+import { SplashScreen } from './components/layout/SplashScreen';
 import { HomeView } from './features/home/HomeView';
 import { WalletView } from './features/wallet/WalletView';
 import { ServicesView } from './features/services/ServicesView';
@@ -17,6 +18,11 @@ export function App() {
     INITIAL_NOTIFICATIONS
   );
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
+  const [showSplash, setShowSplash] = useState(true);
+
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -37,6 +43,13 @@ export function App() {
 
   return (
     <MobilePhoneShell darkMode={darkMode}>
+      {showSplash && (
+        <SplashScreen
+          language={language}
+          darkMode={darkMode}
+          onFinish={handleSplashFinish}
+        />
+      )}
       <TopHeader
         language={language}
         onToggleLanguage={() => setLanguage((l) => (l === 'en' ? 'fr' : 'en'))}
