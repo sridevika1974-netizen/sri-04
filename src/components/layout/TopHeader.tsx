@@ -17,28 +17,28 @@ export function TopHeader({
 }: TopHeaderProps) {
   return (
     <header
-      className={`shrink-0 px-4 py-3 border-b flex items-center justify-between z-10 transition-colors ${
+      className={`relative z-20 shrink-0 px-4 py-3 border-b flex items-center justify-between backdrop-blur-xl transition-colors ${
         darkMode
-          ? 'bg-slate-950 border-slate-800/80'
-          : 'bg-white border-slate-200/80'
+          ? 'bg-slate-950/55 border-white/10'
+          : 'bg-white/65 border-white/70 shadow-xs shadow-indigo-950/5'
       }`}
     >
       {/* Brand */}
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-[#d80621] text-white flex items-center justify-center shadow-sm shadow-red-600/30">
+        <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/35 ring-1 ring-white/30">
           <MapleLeafIcon className="w-5 h-5" />
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-base tracking-tight leading-none">
+            <span className="font-display font-extrabold text-base tracking-tight leading-none bg-gradient-to-r from-rose-600 via-red-600 to-indigo-600 dark:from-rose-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent">
               CiviCard
             </span>
-            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-500/15 text-[#d80621] dark:text-red-400">
+            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-gradient-to-r from-rose-500/20 to-pink-500/20 text-rose-600 dark:text-rose-300 ring-1 ring-rose-500/20">
               CA
             </span>
           </div>
           <p
-            className={`text-[10px] leading-tight mt-0.5 ${
+            className={`text-[10px] font-medium leading-tight mt-0.5 ${
               darkMode ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
@@ -53,13 +53,13 @@ export function TopHeader({
           type="button"
           onClick={onToggleLanguage}
           aria-label="Switch language"
-          className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
             darkMode
-              ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-              : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+              ? 'bg-white/10 hover:bg-white/15 text-slate-100 ring-1 ring-white/15'
+              : 'bg-white/80 hover:bg-white text-slate-700 ring-1 ring-slate-200/80 shadow-xs'
           }`}
         >
-          <Globe className="w-3.5 h-3.5 text-[#d80621]" />
+          <Globe className="w-3.5 h-3.5 text-rose-500" />
           <span>{language === 'en' ? 'FR' : 'EN'}</span>
         </button>
 
@@ -67,10 +67,10 @@ export function TopHeader({
           type="button"
           onClick={onToggleDarkMode}
           aria-label="Toggle theme"
-          className={`p-2 rounded-full transition-colors cursor-pointer ${
+          className={`p-2 rounded-full backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
             darkMode
-              ? 'bg-slate-800 hover:bg-slate-700 text-amber-400'
-              : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+              ? 'bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 ring-1 ring-amber-400/30'
+              : 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 ring-1 ring-indigo-500/20'
           }`}
         >
           {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}

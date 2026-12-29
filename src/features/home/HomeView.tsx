@@ -7,6 +7,7 @@ import {
   HeartPulse,
   CalendarClock,
   AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
 import { BENEFIT_PAYMENTS, CITIZEN_PROFILE } from '../../data/mockGovData';
 import type { Language, TabId } from '../../types/civicard';
@@ -32,7 +33,7 @@ export function HomeView({
       labelEn: 'Digital ID',
       labelFr: 'ID numérique',
       icon: CreditCard,
-      color: 'bg-red-500/10 text-[#d80621]',
+      gradient: 'from-rose-500 to-pink-600 shadow-rose-500/30',
       onClick: () => onNavigate('wallet'),
     },
     {
@@ -40,7 +41,7 @@ export function HomeView({
       labelEn: 'CRA Tax',
       labelFr: 'Impôts ARC',
       icon: FileText,
-      color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+      gradient: 'from-blue-500 to-cyan-500 shadow-blue-500/30',
       onClick: () => onOpenQuickService('cra-tax'),
     },
     {
@@ -48,7 +49,7 @@ export function HomeView({
       labelEn: 'Passport',
       labelFr: 'Passeport',
       icon: Plane,
-      color: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
+      gradient: 'from-violet-500 to-indigo-600 shadow-violet-500/30',
       onClick: () => onOpenQuickService('passport-renew'),
     },
     {
@@ -56,43 +57,51 @@ export function HomeView({
       labelEn: 'Health',
       labelFr: 'Santé',
       icon: HeartPulse,
-      color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+      gradient: 'from-emerald-500 to-teal-500 shadow-emerald-500/30',
       onClick: () => onOpenQuickService('health-immunization'),
     },
   ];
 
   return (
-    <div className="p-4 space-y-5">
+    <div className="p-4 space-y-5 relative z-10">
       {/* Citizen Hero Card */}
-      <div className="rounded-3xl p-4 bg-gradient-to-br from-[#d80621] via-[#b8051b] to-[#7a0412] text-white shadow-lg shadow-red-900/20">
-        <div className="flex items-start justify-between">
+      <div className="rounded-3xl p-4.5 bg-gradient-to-br from-rose-600 via-[#d80621] to-indigo-700 text-white shadow-xl shadow-rose-600/25 relative overflow-hidden ring-1 ring-white/25">
+        {/* Decorative Mesh Orbs */}
+        <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-amber-400/25 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full bg-fuchsia-500/25 blur-2xl" />
+
+        <div className="relative z-10 flex items-start justify-between">
           <div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full ring-1 ring-white/25">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
               {isEn ? 'GCKey Verified' : 'CléGC vérifiée'}
             </span>
-            <h1 className="text-xl font-bold mt-2.5 tracking-tight">
-              {isEn ? 'Welcome back,' : 'Bonjour,'} {CITIZEN_PROFILE.fullName.split(' ')[0]}
+            <h1 className="font-display text-xl font-extrabold mt-3 tracking-tight">
+              {isEn ? 'Welcome back,' : 'Bonjour,'}{' '}
+              {CITIZEN_PROFILE.fullName.split(' ')[0]}
             </h1>
-            <p className="text-xs text-red-100/90 mt-0.5">
+            <p className="text-xs text-white/80 mt-0.5 font-medium">
               {CITIZEN_PROFILE.province} • ID {CITIZEN_PROFILE.gckeyId}
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('wallet')}
-            className="text-xs font-semibold bg-white text-[#d80621] px-3 py-1.5 rounded-xl shadow-sm hover:bg-red-50 transition-colors cursor-pointer"
+            className="text-xs font-bold bg-white/95 hover:bg-white text-rose-600 px-3.5 py-1.5 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
           >
             {isEn ? 'Open ID' : 'Ouvrir ID'}
           </button>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-red-100">
-          <span>{isEn ? '4 Active Credentials' : '4 justificatifs actifs'}</span>
+        <div className="relative z-10 mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            {isEn ? '4 Active Credentials' : '4 justificatifs actifs'}
+          </span>
           <button
             type="button"
             onClick={() => onNavigate('services')}
-            className="inline-flex items-center gap-1 font-semibold text-white hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-bold text-white hover:underline cursor-pointer"
           >
             {isEn ? 'All Services' : 'Tous les services'}
             <ArrowRight className="w-3.5 h-3.5" />
@@ -100,21 +109,21 @@ export function HomeView({
         </div>
       </div>
 
-      {/* Urgent Action Banner */}
+      {/* Urgent Action Glass Banner */}
       <button
         type="button"
         onClick={() => onOpenQuickService('passport-renew')}
-        className={`w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 transition-colors cursor-pointer ${
+        className={`w-full text-left rounded-2xl p-3.5 border backdrop-blur-xl flex items-start gap-3 transition-all active:scale-[0.99] cursor-pointer ${
           darkMode
-            ? 'bg-amber-950/30 border-amber-800/60 hover:bg-amber-950/50'
-            : 'bg-amber-50 border-amber-200 hover:bg-amber-100/70'
+            ? 'bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-rose-500/10 border-amber-400/30 hover:border-amber-400/50'
+            : 'bg-gradient-to-r from-amber-50/90 via-orange-50/80 to-rose-50/80 border-amber-300/70 hover:border-amber-400 shadow-sm shadow-amber-500/10'
         }`}
       >
-        <div className="p-2 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
+        <div className="p-2.5 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/30 shrink-0">
           <AlertTriangle className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-bold text-amber-900 dark:text-amber-300">
+          <p className="font-display text-xs font-bold text-amber-900 dark:text-amber-300">
             {isEn ? 'Passport Expiring Soon' : 'Passeport expire bientôt'}
           </p>
           <p
@@ -131,10 +140,10 @@ export function HomeView({
 
       {/* Quick Actions Grid */}
       <section>
-        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 px-0.5">
+        <h2 className="font-display text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 px-0.5">
           {isEn ? 'Quick Actions' : 'Actions rapides'}
         </h2>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2.5">
           {quickActions.map((action) => {
             const Icon = action.icon;
             return (
@@ -142,13 +151,15 @@ export function HomeView({
                 key={action.id}
                 type="button"
                 onClick={action.onClick}
-                className={`flex flex-col items-center justify-center py-3 px-1 rounded-2xl border transition-all active:scale-95 cursor-pointer ${
+                className={`flex flex-col items-center justify-center py-3 px-1 rounded-2xl border backdrop-blur-xl transition-all active:scale-95 cursor-pointer ${
                   darkMode
-                    ? 'bg-slate-900 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200/80 hover:border-slate-300 shadow-xs'
+                    ? 'bg-white/5 border-white/10 hover:bg-white/10'
+                    : 'bg-white/75 border-white/80 hover:bg-white shadow-sm shadow-indigo-950/5'
                 }`}
               >
-                <div className={`p-2.5 rounded-xl mb-1.5 ${action.color}`}>
+                <div
+                  className={`p-2.5 rounded-xl mb-1.5 bg-gradient-to-br ${action.gradient} text-white shadow-md`}
+                >
                   <Icon className="w-4 h-4" />
                 </div>
                 <span className="text-[11px] font-semibold text-center leading-tight">
@@ -163,10 +174,10 @@ export function HomeView({
       {/* Upcoming Federal Deposits */}
       <section>
         <div className="flex items-center justify-between mb-2.5 px-0.5">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <h2 className="font-display text-xs font-bold uppercase tracking-wider text-slate-400">
             {isEn ? 'Federal Benefits & Deposits' : 'Prestations et dépôts'}
           </h2>
-          <span className="text-[11px] font-medium text-[#d80621]">
+          <span className="text-[11px] font-bold bg-gradient-to-r from-rose-500 to-indigo-500 bg-clip-text text-transparent">
             {isEn ? 'Direct Deposit' : 'Dépôt direct'}
           </span>
         </div>
@@ -175,24 +186,24 @@ export function HomeView({
           {BENEFIT_PAYMENTS.map((item) => (
             <div
               key={item.id}
-              className={`rounded-2xl p-3.5 border flex items-center justify-between ${
+              className={`rounded-2xl p-3.5 border backdrop-blur-xl flex items-center justify-between transition-all ${
                 darkMode
-                  ? 'bg-slate-900 border-slate-800'
-                  : 'bg-white border-slate-200/80 shadow-xs'
+                  ? 'bg-white/5 border-white/10 hover:bg-white/10'
+                  : 'bg-white/75 border-white/80 shadow-sm shadow-indigo-950/5'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className={`p-2.5 rounded-xl shrink-0 ${
+                  className={`p-2.5 rounded-xl shrink-0 text-white shadow-md ${
                     item.status === 'scheduled'
-                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                      : 'bg-slate-500/10 text-slate-500'
+                      ? 'bg-gradient-to-br from-emerald-400 to-teal-600 shadow-emerald-500/25'
+                      : 'bg-gradient-to-br from-slate-400 to-slate-600 shadow-slate-500/20'
                   }`}
                 >
                   <CalendarClock className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold truncate">
+                  <p className="text-sm font-bold truncate">
                     {isEn ? item.nameEn : item.nameFr}
                   </p>
                   <p
@@ -205,14 +216,14 @@ export function HomeView({
                 </div>
               </div>
               <div className="text-right shrink-0 ml-2">
-                <p className="text-sm font-bold">{item.amount}</p>
+                <p className="font-display text-sm font-extrabold">{item.amount}</p>
                 <span
-                  className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full mt-0.5 ${
+                  className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-0.5 ${
                     item.status === 'scheduled'
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25'
                       : darkMode
-                      ? 'bg-slate-800 text-slate-400'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-white/10 text-slate-300'
+                      : 'bg-slate-200/70 text-slate-600'
                   }`}
                 >
                   {item.status === 'scheduled'

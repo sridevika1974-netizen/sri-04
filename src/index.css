@@ -2,8 +2,20 @@
 
 @layer base {
   :root {
-    --ca-red: #d80621;
-    --ca-red-dark: #a60419;
+    --ca-red: #e11d48;
+    --ca-red-dark: #be123c;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
 
   /* Hide scrollbars inside mobile screen while preserving scroll */

@@ -17,6 +17,32 @@ interface ServicesViewProps {
   onClearInitialService: () => void;
 }
 
+const CATEGORY_ACCENTS: Record<
+  Exclude<ServiceCategory, 'all'>,
+  { bar: string; badge: string }
+> = {
+  tax: {
+    bar: 'from-blue-500 to-cyan-500',
+    badge: 'text-blue-600 dark:text-blue-400',
+  },
+  travel: {
+    bar: 'from-violet-500 to-indigo-600',
+    badge: 'text-violet-600 dark:text-violet-400',
+  },
+  health: {
+    bar: 'from-emerald-500 to-teal-500',
+    badge: 'text-emerald-600 dark:text-emerald-400',
+  },
+  benefits: {
+    bar: 'from-rose-500 to-pink-600',
+    badge: 'text-rose-600 dark:text-rose-400',
+  },
+  employment: {
+    bar: 'from-amber-500 to-orange-500',
+    badge: 'text-amber-600 dark:text-amber-400',
+  },
+};
+
 export function ServicesView({
   language,
   darkMode,
@@ -59,9 +85,9 @@ export function ServicesView({
   };
 
   return (
-    <div className="p-4 space-y-4">
+    <div className="p-4 space-y-4 relative z-10">
       <div>
-        <h1 className="text-lg font-bold tracking-tight">
+        <h1 className="font-display text-lg font-extrabold tracking-tight">
           {isEn ? 'Government Services' : 'Services gouvernementaux'}
         </h1>
         <p
@@ -75,15 +101,15 @@ export function ServicesView({
         </p>
       </div>
 
-      {/* Search Bar */}
+      {/* Glass Search Bar */}
       <div
-        className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl border ${
+        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border backdrop-blur-xl ${
           darkMode
-            ? 'bg-slate-900 border-slate-800'
-            : 'bg-white border-slate-200 shadow-xs'
+            ? 'bg-white/5 border-white/10'
+            : 'bg-white/80 border-white shadow-sm shadow-indigo-950/5'
         }`}
       >
-        <Search className="w-4 h-4 text-slate-400 shrink-0" />
+        <Search className="w-4 h-4 text-rose-500 shrink-0" />
         <input
           type="text"
           value={query}
@@ -104,12 +130,12 @@ export function ServicesView({
               key={cat.id}
               type="button"
               onClick={() => setCategory(cat.id)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 active
-                  ? 'bg-[#d80621] text-white shadow-xs'
+                  ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/25'
                   : darkMode
-                  ? 'bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  ? 'bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 backdrop-blur-md'
+                  : 'bg-white/75 text-slate-600 border border-white hover:bg-white shadow-xs backdrop-blur-md'
               }`}
             >
               {isEn ? cat.labelEn : cat.labelFr}
@@ -119,7 +145,7 @@ export function ServicesView({
       </div>
 
       {/* Service List */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {filtered.length === 0 ? (
           <div className="text-center py-10 text-xs text-slate-400">
             {isEn ? 'No matching services found.' : 'Aucun service trouvé.'}
@@ -127,23 +153,31 @@ export function ServicesView({
         ) : (
           filtered.map((svc) => {
             const isSubmitted = submittedIds[svc.id];
+            const accent = CATEGORY_ACCENTS[svc.category];
             return (
               <button
                 key={svc.id}
                 type="button"
                 onClick={() => setManualService(svc)}
-                className={`w-full text-left rounded-2xl p-3.5 border transition-all cursor-pointer ${
+                className={`w-full text-left rounded-2xl p-3.5 pl-4 border backdrop-blur-xl transition-all active:scale-[0.99] relative overflow-hidden cursor-pointer ${
                   darkMode
-                    ? 'bg-slate-900 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200/80 hover:border-slate-300 shadow-xs'
+                    ? 'bg-white/5 border-white/10 hover:bg-white/10'
+                    : 'bg-white/80 border-white hover:bg-white shadow-sm shadow-indigo-950/5'
                 }`}
               >
+                {/* Colorful Left Gradient Accent Bar */}
+                <div
+                  className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${accent.bar}`}
+                />
+
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d80621]">
+                    <span
+                      className={`text-[10px] font-bold uppercase tracking-wider ${accent.badge}`}
+                    >
                       {isEn ? svc.departmentEn : svc.departmentFr}
                     </span>
-                    <h2 className="text-sm font-bold mt-0.5 leading-snug">
+                    <h2 className="font-display text-sm font-bold mt-0.5 leading-snug">
                       {isEn ? svc.titleEn : svc.titleFr}
                     </h2>
                   </div>
@@ -159,17 +193,17 @@ export function ServicesView({
                 </p>
 
                 <div className="mt-3 flex items-center justify-between text-[11px]">
-                  <span className="inline-flex items-center gap-1 text-slate-400">
+                  <span className="inline-flex items-center gap-1 text-slate-400 font-medium">
                     <Clock className="w-3.5 h-3.5" />
                     {svc.estimatedTime}
                   </span>
                   <span
-                    className={`font-semibold px-2 py-0.5 rounded-full ${
+                    className={`font-bold px-2.5 py-0.5 rounded-full ${
                       isSubmitted
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25'
                         : darkMode
-                        ? 'bg-slate-800 text-slate-300'
-                        : 'bg-slate-100 text-slate-700'
+                        ? 'bg-white/10 text-slate-200'
+                        : 'bg-slate-100/90 text-slate-700'
                     }`}
                   >
                     {isSubmitted
@@ -189,27 +223,27 @@ export function ServicesView({
 
       {/* Interactive Service Action Sheet */}
       {activeService && (
-        <div className="absolute inset-0 z-30 bg-black/60 backdrop-blur-xs flex items-end justify-center p-3">
+        <div className="fixed sm:absolute inset-0 z-30 bg-black/55 backdrop-blur-sm flex items-end justify-center p-3">
           <div
-            className={`w-full rounded-3xl p-4 shadow-2xl border ${
+            className={`w-full rounded-3xl p-4 shadow-2xl border backdrop-blur-2xl ${
               darkMode
-                ? 'bg-slate-900 border-slate-800 text-slate-100'
-                : 'bg-white border-slate-200 text-slate-900'
+                ? 'bg-slate-900/90 border-white/15 text-slate-100'
+                : 'bg-white/95 border-white text-slate-900'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-white/10">
               <div>
-                <span className="text-[10px] font-bold uppercase text-[#d80621]">
+                <span className="text-[10px] font-bold uppercase text-rose-500">
                   {isEn ? activeService.departmentEn : activeService.departmentFr}
                 </span>
-                <h3 className="font-bold text-base leading-snug mt-0.5">
+                <h3 className="font-display font-bold text-base leading-snug mt-0.5">
                   {isEn ? activeService.titleEn : activeService.titleFr}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={closeSheet}
-                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -229,7 +263,7 @@ export function ServicesView({
               </p>
               {(isEn ? activeService.stepsEn : activeService.stepsFr).map((step, i) => (
                 <div key={step} className="flex items-start gap-2.5 text-xs">
-                  <span className="w-5 h-5 rounded-full bg-red-500/15 text-[#d80621] font-bold text-[11px] flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 shadow-xs">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{step}</span>
@@ -238,7 +272,7 @@ export function ServicesView({
             </div>
 
             {submittedIds[activeService.id] ? (
-              <div className="mt-4 p-3 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center justify-center gap-2">
+              <div className="mt-4 p-3 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-1 ring-emerald-500/25 text-xs font-bold flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
                 {isEn
                   ? 'Authenticated session launched with GCKey!'
@@ -250,7 +284,7 @@ export function ServicesView({
                 onClick={() =>
                   setSubmittedIds((prev) => ({ ...prev, [activeService.id]: true }))
                 }
-                className="w-full mt-4 py-2.5 rounded-2xl bg-[#d80621] hover:bg-[#b8051b] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full mt-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/30 transition-all cursor-pointer"
               >
                 <span>{isEn ? 'Continue with GCKey' : 'Continuer avec CléGC'}</span>
                 <ExternalLink className="w-4 h-4" />
