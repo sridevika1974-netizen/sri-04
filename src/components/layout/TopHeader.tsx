@@ -21,8 +21,8 @@ export function TopHeader({
     <header
       className={`relative z-20 shrink-0 px-4 py-3 border-b flex items-center justify-between backdrop-blur-xl transition-colors ${
         darkMode
-          ? 'bg-slate-950/55 border-white/10'
-          : 'bg-white/65 border-white/70 shadow-xs shadow-indigo-950/5'
+          ? 'bg-[#0c091e]/75 border-violet-500/20'
+          : 'bg-white/80 border-violet-200/70 shadow-sm shadow-violet-950/5'
       }`}
     >
       {/* Brand + Optional Sidebar Trigger */}
@@ -42,15 +42,15 @@ export function TopHeader({
           </button>
         )}
 
-        <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/35 ring-1 ring-white/30">
+        <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/35 ring-1 ring-white/30">
           <MapleLeafIcon className="w-5 h-5" />
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="font-display font-extrabold text-base tracking-tight leading-none bg-gradient-to-r from-rose-600 via-red-600 to-indigo-600 dark:from-rose-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent">
+            <span className="font-display font-extrabold text-base tracking-tight leading-none bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 dark:from-violet-400 dark:via-sky-400 dark:to-cyan-300 bg-clip-text text-transparent">
               CiviCard
             </span>
-            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-gradient-to-r from-rose-500/20 to-pink-500/20 text-rose-600 dark:text-rose-300 ring-1 ring-rose-500/20">
+            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-gradient-to-r from-violet-500/20 to-blue-500/20 text-violet-700 dark:text-sky-300 ring-1 ring-violet-500/25">
               CA
             </span>
           </div>

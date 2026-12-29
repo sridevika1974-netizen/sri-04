@@ -144,9 +144,9 @@ export function HomeView({
   return (
     <div className="p-4 space-y-5 relative z-10">
       {/* Citizen Hero Card */}
-      <div className="rounded-3xl p-4.5 bg-gradient-to-br from-rose-600 via-[#d80621] to-indigo-700 text-white shadow-xl shadow-rose-600/25 relative overflow-hidden ring-1 ring-white/25">
-        <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-amber-400/25 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full bg-fuchsia-500/25 blur-2xl" />
+      <div className="rounded-3xl p-4.5 bg-gradient-to-br from-violet-700 via-indigo-700 to-blue-600 text-white shadow-xl shadow-violet-700/30 relative overflow-hidden ring-1 ring-white/25">
+        <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-cyan-400/30 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full bg-fuchsia-500/30 blur-2xl" />
 
         <div className="relative z-10 flex items-start justify-between">
           <div>
@@ -177,7 +177,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigate('wallet')}
-            className="btn-press btn-shimmer text-xs font-bold bg-white/95 hover:bg-white text-rose-600 px-3.5 py-1.5 rounded-xl shadow-md cursor-pointer"
+            className="btn-press btn-shimmer text-xs font-bold bg-white/95 hover:bg-white text-violet-700 px-3.5 py-1.5 rounded-xl shadow-md cursor-pointer"
           >
             {isEn ? 'Open ID' : 'Ouvrir ID'}
           </button>

@@ -11,25 +11,25 @@ export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) 
     <div
       className={`min-h-dvh w-full flex flex-col items-center justify-center md:py-4 md:px-4 lg:py-6 lg:px-6 relative overflow-hidden transition-colors duration-500 ${
         darkMode
-          ? 'bg-gradient-to-br from-[#090617] via-[#17092b] to-[#081226]'
-          : 'bg-gradient-to-br from-rose-100 via-indigo-100 to-cyan-100'
+          ? 'bg-gradient-to-br from-[#070514] via-[#170a36] to-[#071636]'
+          : 'bg-gradient-to-br from-violet-200 via-indigo-200 to-sky-200'
       }`}
     >
       {/* Ambient Outer Glow Orbs (Tablet/Laptop/Desktop Backdrop) */}
       <div className="hidden md:block pointer-events-none fixed inset-0 overflow-hidden">
         <div
-          className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-45 ${
-            darkMode ? 'bg-rose-600/30' : 'bg-rose-400/50'
+          className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-55 ${
+            darkMode ? 'bg-violet-600/35' : 'bg-violet-400/55'
           }`}
         />
         <div
-          className={`absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-3xl opacity-45 ${
-            darkMode ? 'bg-violet-600/30' : 'bg-indigo-400/50'
+          className={`absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-3xl opacity-55 ${
+            darkMode ? 'bg-blue-600/35' : 'bg-blue-400/55'
           }`}
         />
         <div
-          className={`absolute -bottom-24 left-1/3 w-96 h-96 rounded-full blur-3xl opacity-40 ${
-            darkMode ? 'bg-cyan-600/25' : 'bg-teal-300/50'
+          className={`absolute -bottom-24 left-1/3 w-96 h-96 rounded-full blur-3xl opacity-45 ${
+            darkMode ? 'bg-cyan-500/30' : 'bg-cyan-300/60'
           }`}
         />
       </div>
@@ -46,25 +46,25 @@ export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) 
         <div
           className={`relative w-full h-full md:rounded-[26px] overflow-hidden flex flex-col transition-colors duration-300 ${
             darkMode
-              ? 'bg-[#0b0d1a] text-slate-100'
-              : 'bg-[#f8faff] text-slate-900'
+              ? 'bg-gradient-to-br from-[#080716] via-[#110a2a] to-[#081633] text-slate-100'
+              : 'bg-gradient-to-br from-violet-50 via-indigo-50/90 to-sky-50 text-slate-900'
           }`}
         >
           {/* In-Screen Colorful Aurora Blobs for Glassmorphism */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
             <div
-              className={`absolute -top-16 -right-12 w-60 h-60 rounded-full blur-3xl ${
-                darkMode ? 'bg-rose-600/20' : 'bg-rose-300/45'
+              className={`absolute -top-16 -right-12 w-64 h-64 rounded-full blur-3xl ${
+                darkMode ? 'bg-violet-600/25' : 'bg-violet-300/50'
               }`}
             />
             <div
-              className={`absolute top-1/3 -left-16 w-64 h-64 rounded-full blur-3xl ${
-                darkMode ? 'bg-indigo-600/20' : 'bg-violet-300/40'
+              className={`absolute top-1/3 -left-16 w-72 h-72 rounded-full blur-3xl ${
+                darkMode ? 'bg-blue-600/25' : 'bg-blue-300/45'
               }`}
             />
             <div
-              className={`absolute bottom-12 -right-10 w-56 h-56 rounded-full blur-3xl ${
-                darkMode ? 'bg-emerald-500/15' : 'bg-cyan-300/40'
+              className={`absolute bottom-12 -right-10 w-60 h-60 rounded-full blur-3xl ${
+                darkMode ? 'bg-cyan-500/20' : 'bg-cyan-300/45'
               }`}
             />
           </div>

@@ -213,8 +213,8 @@ export function AuthView({
   return (
     <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 relative z-10">
       {/* Hero Banner */}
-      <div className="rounded-3xl p-4 bg-gradient-to-br from-rose-600 via-[#d80621] to-indigo-700 text-white shadow-xl shadow-rose-600/25 relative overflow-hidden ring-1 ring-white/25">
-        <div className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-amber-300/25 blur-2xl" />
+      <div className="rounded-3xl p-4 bg-gradient-to-br from-violet-700 via-indigo-700 to-blue-600 text-white shadow-xl shadow-violet-700/30 relative overflow-hidden ring-1 ring-white/25">
+        <div className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-cyan-300/30 blur-2xl" />
         <div className="flex items-center gap-3 relative z-10">
           <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center ring-1 ring-white/30 shrink-0">
             <MapleLeafIcon className="w-6 h-6 text-white" />
@@ -250,7 +250,7 @@ export function AuthView({
           onClick={() => switchMode('login')}
           className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             mode === 'login'
-              ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/25'
+              ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white shadow-md shadow-violet-600/30'
               : darkMode
               ? 'text-slate-400 hover:text-slate-200'
               : 'text-slate-600 hover:text-slate-900'
@@ -263,7 +263,7 @@ export function AuthView({
           onClick={() => switchMode('register')}
           className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             mode === 'register'
-              ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/25'
+              ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white shadow-md shadow-violet-600/30'
               : darkMode
               ? 'text-slate-400 hover:text-slate-200'
               : 'text-slate-600 hover:text-slate-900'
@@ -448,7 +448,7 @@ export function AuthView({
 
         <button
           type="submit"
-          className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 via-[#d80621] to-indigo-600 hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/30 transition-all active:scale-[0.99] cursor-pointer"
+          className="btn-press btn-shimmer w-full py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-violet-600/35 cursor-pointer"
         >
           <span>
             {mode === 'login'

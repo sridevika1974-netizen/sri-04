@@ -18,10 +18,10 @@ interface WalletViewProps {
 }
 
 const CARD_VIBRANT_GRADIENTS: Record<string, string> = {
-  'ca-digital-id': 'from-rose-600 via-[#d80621] to-purple-800',
-  'ohip-health': 'from-emerald-500 via-teal-600 to-cyan-800',
-  'ca-passport': 'from-blue-600 via-indigo-700 to-violet-900',
-  'ca-sin': 'from-amber-500 via-orange-600 to-rose-700',
+  'ca-digital-id': 'from-violet-600 via-purple-700 to-blue-700',
+  'ohip-health': 'from-emerald-500 via-teal-600 to-cyan-700',
+  'ca-passport': 'from-blue-600 via-indigo-700 to-violet-800',
+  'ca-sin': 'from-fuchsia-600 via-violet-600 to-indigo-700',
 };
 
 export function WalletView({ language, darkMode }: WalletViewProps) {

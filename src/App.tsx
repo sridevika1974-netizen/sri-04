@@ -243,15 +243,15 @@ export function App() {
               aria-label={language === 'en' ? 'Desktop Navigation' : 'Navigation bureau'}
               className={`hidden lg:flex w-64 shrink-0 flex-col border-r p-3.5 gap-2 backdrop-blur-xl ${
                 darkMode
-                  ? 'bg-slate-950/45 border-white/10'
-                  : 'bg-white/60 border-slate-200/70'
+                  ? 'bg-[#0b081c]/70 border-violet-500/20'
+                  : 'bg-white/70 border-violet-200/70'
               }`}
             >
               <div
                 className={`p-3 rounded-2xl border mb-1 ${
                   darkMode
-                    ? 'bg-white/5 border-white/10'
-                    : 'bg-gradient-to-br from-rose-50/80 via-white to-indigo-50/80 border-slate-200/70 shadow-xs'
+                    ? 'bg-violet-500/10 border-violet-400/20'
+                    : 'bg-gradient-to-br from-violet-100/80 via-white to-sky-100/80 border-violet-200/80 shadow-xs'
                 }`}
               >
                 <p className="text-xs font-bold truncate">{authUser.fullName}</p>
@@ -279,10 +279,10 @@ export function App() {
                       onClick={() => setActiveTab(item.id)}
                       className={`btn-press w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/25'
+                          ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white shadow-lg shadow-violet-600/30'
                           : darkMode
-                          ? 'text-slate-300 hover:bg-white/8'
-                          : 'text-slate-700 hover:bg-slate-100/80'
+                          ? 'text-slate-300 hover:bg-violet-500/15'
+                          : 'text-slate-700 hover:bg-violet-100/70'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">

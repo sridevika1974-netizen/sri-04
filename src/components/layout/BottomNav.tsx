@@ -38,22 +38,22 @@ export function BottomNav({
     <div
       className={`lg:hidden relative z-20 shrink-0 px-3 pt-1.5 pb-1.5 backdrop-blur-xl border-t ${
         darkMode
-          ? 'bg-slate-950/60 border-white/10'
-          : 'bg-white/60 border-white/70'
+          ? 'bg-[#0b081b]/75 border-violet-500/20'
+          : 'bg-white/75 border-violet-200/70'
       }`}
     >
       <nav
         aria-label="Mobile Navigation"
         className={`relative grid grid-cols-5 items-center rounded-2xl p-1 backdrop-blur-xl ${
           darkMode
-            ? 'bg-white/5 ring-1 ring-white/10'
-            : 'bg-white/85 ring-1 ring-slate-200/70 shadow-sm shadow-indigo-950/5'
+            ? 'bg-white/5 ring-1 ring-violet-400/20'
+            : 'bg-white/90 ring-1 ring-violet-200/80 shadow-md shadow-violet-950/10'
         }`}
       >
         {/* Sliding Active Pill Indicator */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 shadow-md shadow-rose-500/30 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 shadow-lg shadow-violet-600/35 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             width: 'calc((100% - 0.5rem) / 5)',
             transform: `translateX(${activeIndex * 100}%)`,

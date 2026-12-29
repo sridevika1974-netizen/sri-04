@@ -161,10 +161,10 @@ export function SidebarDrawer({
 
           <div className="relative flex items-center justify-between mb-3.5">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-[#d80621] to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/30">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-violet-600/35">
                 <MapleLeafIcon className="w-4 h-4" />
               </div>
-              <span className="font-display font-extrabold text-sm tracking-tight bg-gradient-to-r from-rose-600 via-red-600 to-indigo-600 dark:from-rose-400 dark:via-pink-400 dark:to-indigo-400 bg-clip-text text-transparent">
+              <span className="font-display font-extrabold text-sm tracking-tight bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 dark:from-violet-400 dark:via-sky-400 dark:to-cyan-300 bg-clip-text text-transparent">
                 CiviCard Menu
               </span>
             </div>
@@ -187,11 +187,11 @@ export function SidebarDrawer({
           <div
             className={`relative flex items-center gap-3 p-2.5 rounded-2xl border ${
               darkMode
-                ? 'bg-white/5 border-white/10'
-                : 'bg-gradient-to-br from-rose-50/80 via-white to-indigo-50/80 border-slate-200/70 shadow-xs'
+                ? 'bg-violet-500/10 border-violet-400/20'
+                : 'bg-gradient-to-br from-violet-100/80 via-white to-sky-100/80 border-violet-200/80 shadow-xs'
             }`}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-md shadow-violet-600/25 shrink-0">
               {initials || 'CA'}
             </div>
             <div className="min-w-0 flex-1">
