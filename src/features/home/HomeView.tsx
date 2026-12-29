@@ -30,6 +30,7 @@ interface HomeViewProps {
   citizenProvince: string;
   onNavigate: (tab: TabId) => void;
   onOpenQuickService: (serviceId: string) => void;
+  onOpenCitizenForm: () => void;
 }
 
 const SERVICE_CARD_THEMES: Record<
@@ -80,6 +81,7 @@ export function HomeView({
   citizenProvince,
   onNavigate,
   onOpenQuickService,
+  onOpenCitizenForm,
 }: HomeViewProps) {
   const isEn = language === 'en';
   const [searchQuery, setSearchQuery] = useState('');
@@ -171,10 +173,14 @@ export function HomeView({
         </div>
 
         <div className="relative z-10 mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
-          <span className="inline-flex items-center gap-1.5 font-medium">
+          <button
+            type="button"
+            onClick={onOpenCitizenForm}
+            className="inline-flex items-center gap-1.5 font-semibold hover:underline cursor-pointer"
+          >
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            {isEn ? '4 Active Credentials' : '4 justificatifs actifs'}
-          </span>
+            {isEn ? 'Update Citizen Form' : 'Formulaire citoyen'}
+          </button>
           <button
             type="button"
             onClick={() => onNavigate('services')}

@@ -11,6 +11,7 @@ interface InboxViewProps {
   onMarkRead: (id: string) => void;
   onMarkAllRead: () => void;
   onTriggerPassportRenewal: () => void;
+  onOpenCitizenForm: () => void;
   onSignOut: () => void;
 }
 
@@ -23,6 +24,7 @@ export function InboxView({
   onMarkRead,
   onMarkAllRead,
   onTriggerPassportRenewal,
+  onOpenCitizenForm,
   onSignOut,
 }: InboxViewProps) {
   const isEn = language === 'en';
@@ -152,14 +154,23 @@ export function InboxView({
           <span className="font-semibold">{CITIZEN_PROFILE.lastLogin}</span>
         </div>
 
-        <button
-          type="button"
-          onClick={onSignOut}
-          className="w-full mt-2 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <LogOut className="w-3.5 h-3.5" />
-          {isEn ? 'Sign Out of GCKey' : 'Se déconnecter de CléGC'}
-        </button>
+        <div className="grid grid-cols-2 gap-2 mt-2">
+          <button
+            type="button"
+            onClick={onOpenCitizenForm}
+            className="py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-bold transition-colors cursor-pointer"
+          >
+            {isEn ? 'Edit Details' : 'Modifier profil'}
+          </button>
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            {isEn ? 'Sign Out' : 'Déconnexion'}
+          </button>
+        </div>
       </section>
     </div>
   );

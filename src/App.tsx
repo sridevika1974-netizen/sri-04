@@ -8,6 +8,7 @@ import { WalletView } from './features/wallet/WalletView';
 import { ServicesView } from './features/services/ServicesView';
 import { InboxView } from './features/inbox/InboxView';
 import { AuthView, type AuthUser } from './features/auth/AuthView';
+import { CitizenDetailsFormModal } from './features/forms/CitizenDetailsFormModal';
 import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
 import type { GovNotification, Language, TabId } from './types/civicard';
 
@@ -21,6 +22,7 @@ export function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [showSplash, setShowSplash] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [showCitizenForm, setShowCitizenForm] = useState(false);
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
@@ -79,6 +81,7 @@ export function App() {
                 citizenProvince={authUser.province}
                 onNavigate={setActiveTab}
                 onOpenQuickService={handleOpenQuickService}
+                onOpenCitizenForm={() => setShowCitizenForm(true)}
               />
             )}
 
@@ -107,10 +110,29 @@ export function App() {
                 onTriggerPassportRenewal={() =>
                   handleOpenQuickService('passport-renew')
                 }
+                onOpenCitizenForm={() => setShowCitizenForm(true)}
                 onSignOut={() => setAuthUser(null)}
               />
             )}
           </main>
+
+          {showCitizenForm && (
+            <CitizenDetailsFormModal
+              language={language}
+              darkMode={darkMode}
+              initialName={authUser.fullName}
+              initialEmail={authUser.email}
+              initialProvince={authUser.province}
+              onClose={() => setShowCitizenForm(false)}
+              onSubmitSuccess={(data) =>
+                setAuthUser({
+                  fullName: data.fullName,
+                  email: data.email,
+                  province: data.province,
+                })
+              }
+            />
+          )}
 
           <BottomNav
             activeTab={activeTab}
