@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { GOV_SERVICES } from '../../data/mockGovData';
 import { ServiceCompareModal } from './ServiceCompareModal';
+import { StepByStepGuidance } from './StepByStepGuidance';
 import type { GovService, Language, ServiceCategory } from '../../types/civicard';
 
 interface ServicesViewProps {
@@ -514,22 +515,13 @@ export function ServicesView({
                 </ul>
               </div>
 
-              {/* Digital Process Steps */}
-              <div className="space-y-2 pt-1">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  {isEn ? 'Digital Process Steps' : 'Étapes numériques'}
-                </p>
-                {(isEn ? activeService.stepsEn : activeService.stepsFr).map(
-                  (step, i) => (
-                    <div key={step} className="flex items-start gap-2.5 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 shadow-xs">
-                        {i + 1}
-                      </span>
-                      <span className="pt-0.5">{step}</span>
-                    </div>
-                  )
-                )}
-              </div>
+              {/* Interactive Step-by-Step Guidance */}
+              <StepByStepGuidance
+                key={activeService.id}
+                steps={isEn ? activeService.stepsEn : activeService.stepsFr}
+                language={language}
+                darkMode={darkMode}
+              />
             </div>
 
             <div className="p-4 pt-2 border-t border-slate-200/70 dark:border-white/10 shrink-0">
