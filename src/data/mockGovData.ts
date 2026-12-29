@@ -3,7 +3,34 @@ import type {
   CitizenCard,
   GovNotification,
   GovService,
+  ServiceCategory,
 } from '../types/civicard';
+
+export function filterGovServices(
+  services: GovService[],
+  query: string,
+  category: ServiceCategory
+): GovService[] {
+  const q = query.trim().toLowerCase();
+  return services.filter((svc) => {
+    const matchesCat = category === 'all' || svc.category === category;
+    if (!q) return matchesCat;
+    const searchable = [
+      svc.titleEn,
+      svc.titleFr,
+      svc.departmentEn,
+      svc.departmentFr,
+      svc.descriptionEn,
+      svc.descriptionFr,
+      svc.estimatedTime,
+      ...svc.requirementsEn,
+      ...svc.requirementsFr,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return matchesCat && searchable.includes(q);
+  });
+}
 
 export const CITIZEN_PROFILE = {
   fullName: 'Maya Tremblay',

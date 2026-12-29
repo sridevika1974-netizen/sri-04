@@ -9,8 +9,6 @@ import {
   CalendarClock,
   AlertTriangle,
   Sparkles,
-  Search,
-  X,
   Clock,
   Briefcase,
   Gift,
@@ -20,7 +18,9 @@ import {
   BENEFIT_PAYMENTS,
   CITIZEN_PROFILE,
   GOV_SERVICES,
+  filterGovServices,
 } from '../../data/mockGovData';
+import { SmartSearchBar } from '../../components/common/SmartSearchBar';
 import type { Language, ServiceCategory, TabId } from '../../types/civicard';
 
 interface HomeViewProps {
@@ -123,24 +123,11 @@ export function HomeView({
     },
   ];
 
-  const categories: { id: ServiceCategory; labelEn: string; labelFr: string }[] =
-    [
-      { id: 'all', labelEn: 'All', labelFr: 'Tout' },
-      { id: 'tax', labelEn: 'Tax', labelFr: 'Impôts' },
-      { id: 'travel', labelEn: 'Passport', labelFr: 'Passeport' },
-      { id: 'health', labelEn: 'Health', labelFr: 'Santé' },
-      { id: 'benefits', labelEn: 'Benefits', labelFr: 'Prestations' },
-      { id: 'employment', labelEn: 'EI', labelFr: 'AE' },
-    ];
-
-  const filteredServices = GOV_SERVICES.filter((svc) => {
-    const matchesCat =
-      selectedCategory === 'all' || svc.category === selectedCategory;
-    const text =
-      `${svc.titleEn} ${svc.titleFr} ${svc.departmentEn} ${svc.departmentFr} ${svc.descriptionEn} ${svc.descriptionFr}`.toLowerCase();
-    const matchesQuery = text.includes(searchQuery.trim().toLowerCase());
-    return matchesCat && matchesQuery;
-  });
+  const filteredServices = filterGovServices(
+    GOV_SERVICES,
+    searchQuery,
+    selectedCategory
+  );
 
   return (
     <div className="p-4 space-y-5 relative z-10">
@@ -192,37 +179,17 @@ export function HomeView({
         </div>
       </div>
 
-      {/* Dashboard Search Bar */}
-      <div
-        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border backdrop-blur-xl transition-all ${
-          darkMode
-            ? 'bg-white/5 border-white/15 focus-within:border-rose-400'
-            : 'bg-white/85 border-white shadow-sm shadow-indigo-950/5 focus-within:border-rose-400'
-        }`}
-      >
-        <Search className="w-4 h-4 text-rose-500 shrink-0" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={
-            isEn
-              ? 'Search services (CRA, Passport, EI, Health)...'
-              : 'Rechercher un service (ARC, Passeport, AE)...'
-          }
-          className="w-full bg-transparent text-xs outline-none placeholder:text-slate-400"
-        />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => setSearchQuery('')}
-            aria-label="Clear search"
-            className="p-1 rounded-full hover:bg-slate-200/60 dark:hover:bg-white/10 text-slate-400 cursor-pointer"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        )}
-      </div>
+      {/* Smart Search Bar + Category Filters */}
+      <SmartSearchBar
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        category={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        allServices={GOV_SERVICES}
+        filteredCount={filteredServices.length}
+        language={language}
+        darkMode={darkMode}
+      />
 
       {/* Urgent Action Glass Banner */}
       <button
@@ -295,29 +262,6 @@ export function HomeView({
           <span className="text-[11px] font-bold bg-gradient-to-r from-rose-500 to-indigo-500 bg-clip-text text-transparent">
             {filteredServices.length} {isEn ? 'Available' : 'Disponibles'}
           </span>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                  active
-                    ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-indigo-600 text-white shadow-md shadow-rose-500/25'
-                    : darkMode
-                    ? 'bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10'
-                    : 'bg-white/75 text-slate-600 border border-white hover:bg-white shadow-xs'
-                }`}
-              >
-                {isEn ? cat.labelEn : cat.labelFr}
-              </button>
-            );
-          })}
         </div>
 
         {/* Service Cards */}
