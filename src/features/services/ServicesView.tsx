@@ -6,6 +6,12 @@ import {
   X,
   CheckCircle2,
   ExternalLink,
+  FileText,
+  Plane,
+  HeartPulse,
+  Gift,
+  Briefcase,
+  Zap,
 } from 'lucide-react';
 import { GOV_SERVICES } from '../../data/mockGovData';
 import type { GovService, Language, ServiceCategory } from '../../types/civicard';
@@ -19,27 +25,42 @@ interface ServicesViewProps {
 
 const CATEGORY_ACCENTS: Record<
   Exclude<ServiceCategory, 'all'>,
-  { bar: string; badge: string }
+  {
+    icon: typeof FileText;
+    iconGradient: string;
+    bar: string;
+    badge: string;
+  }
 > = {
   tax: {
+    icon: FileText,
+    iconGradient: 'from-blue-500 to-cyan-500 shadow-blue-500/30',
     bar: 'from-blue-500 to-cyan-500',
-    badge: 'text-blue-600 dark:text-blue-400',
+    badge: 'text-blue-600 dark:text-blue-400 bg-blue-500/10',
   },
   travel: {
+    icon: Plane,
+    iconGradient: 'from-violet-500 to-indigo-600 shadow-violet-500/30',
     bar: 'from-violet-500 to-indigo-600',
-    badge: 'text-violet-600 dark:text-violet-400',
+    badge: 'text-violet-600 dark:text-violet-400 bg-violet-500/10',
   },
   health: {
+    icon: HeartPulse,
+    iconGradient: 'from-emerald-500 to-teal-500 shadow-emerald-500/30',
     bar: 'from-emerald-500 to-teal-500',
-    badge: 'text-emerald-600 dark:text-emerald-400',
+    badge: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
   },
   benefits: {
+    icon: Gift,
+    iconGradient: 'from-rose-500 to-pink-600 shadow-rose-500/30',
     bar: 'from-rose-500 to-pink-600',
-    badge: 'text-rose-600 dark:text-rose-400',
+    badge: 'text-rose-600 dark:text-rose-400 bg-rose-500/10',
   },
   employment: {
+    icon: Briefcase,
+    iconGradient: 'from-amber-500 to-orange-500 shadow-amber-500/30',
     bar: 'from-amber-500 to-orange-500',
-    badge: 'text-amber-600 dark:text-amber-400',
+    badge: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
   },
 };
 
@@ -74,7 +95,8 @@ export function ServicesView({
 
   const filtered = GOV_SERVICES.filter((svc) => {
     const matchesCat = category === 'all' || svc.category === category;
-    const text = `${svc.titleEn} ${svc.titleFr} ${svc.departmentEn} ${svc.descriptionEn}`.toLowerCase();
+    const text =
+      `${svc.titleEn} ${svc.titleFr} ${svc.departmentEn} ${svc.departmentFr} ${svc.descriptionEn} ${svc.descriptionFr}`.toLowerCase();
     const matchesQuery = text.includes(query.trim().toLowerCase());
     return matchesCat && matchesQuery;
   });
@@ -103,10 +125,10 @@ export function ServicesView({
 
       {/* Glass Search Bar */}
       <div
-        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border backdrop-blur-xl ${
+        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border backdrop-blur-xl transition-all ${
           darkMode
-            ? 'bg-white/5 border-white/10'
-            : 'bg-white/80 border-white shadow-sm shadow-indigo-950/5'
+            ? 'bg-white/5 border-white/10 focus-within:border-rose-400'
+            : 'bg-white/85 border-white shadow-sm shadow-indigo-950/5 focus-within:border-rose-400'
         }`}
       >
         <Search className="w-4 h-4 text-rose-500 shrink-0" />
@@ -115,10 +137,22 @@ export function ServicesView({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={
-            isEn ? 'Search CRA, Passport, EI, Health...' : 'Rechercher ARC, Passeport, AE...'
+            isEn
+              ? 'Search CRA, Passport, EI, Health...'
+              : 'Rechercher ARC, Passeport, AE...'
           }
           className="w-full bg-transparent text-xs outline-none placeholder:text-slate-400"
         />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            className="p-1 rounded-full hover:bg-slate-200/60 dark:hover:bg-white/10 text-slate-400 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
       {/* Category Pills */}
@@ -144,7 +178,7 @@ export function ServicesView({
         })}
       </div>
 
-      {/* Service List */}
+      {/* Service List with Icons, Descriptions & Quick Actions */}
       <div className="space-y-3">
         {filtered.length === 0 ? (
           <div className="text-center py-10 text-xs text-slate-400">
@@ -154,15 +188,15 @@ export function ServicesView({
           filtered.map((svc) => {
             const isSubmitted = submittedIds[svc.id];
             const accent = CATEGORY_ACCENTS[svc.category];
+            const Icon = accent.icon;
             return (
-              <button
+              <div
                 key={svc.id}
-                type="button"
                 onClick={() => setManualService(svc)}
                 className={`w-full text-left rounded-2xl p-3.5 pl-4 border backdrop-blur-xl transition-all active:scale-[0.99] relative overflow-hidden cursor-pointer ${
                   darkMode
                     ? 'bg-white/5 border-white/10 hover:bg-white/10'
-                    : 'bg-white/80 border-white hover:bg-white shadow-sm shadow-indigo-950/5'
+                    : 'bg-white/85 border-white hover:bg-white shadow-sm shadow-indigo-950/5'
                 }`}
               >
                 {/* Colorful Left Gradient Accent Bar */}
@@ -170,52 +204,86 @@ export function ServicesView({
                   className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${accent.bar}`}
                 />
 
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider ${accent.badge}`}
-                    >
-                      {isEn ? svc.departmentEn : svc.departmentFr}
-                    </span>
-                    <h2 className="font-display text-sm font-bold mt-0.5 leading-snug">
+                <div className="flex items-start gap-3">
+                  {/* Gradient Icon Badge */}
+                  <div
+                    className={`p-2.5 rounded-2xl bg-gradient-to-br ${accent.iconGradient} text-white shadow-md shrink-0 mt-0.5`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full truncate ${accent.badge}`}
+                      >
+                        {isEn ? svc.departmentEn : svc.departmentFr}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    </div>
+
+                    <h2 className="font-display text-sm font-bold mt-1 leading-snug">
                       {isEn ? svc.titleEn : svc.titleFr}
                     </h2>
+
+                    <p
+                      className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
+                        darkMode ? 'text-slate-400' : 'text-slate-600'
+                      }`}
+                    >
+                      {isEn ? svc.descriptionEn : svc.descriptionFr}
+                    </p>
+
+                    <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
+                      <span className="inline-flex items-center gap-1 text-slate-400 font-medium">
+                        <Clock className="w-3.5 h-3.5" />
+                        {svc.estimatedTime}
+                      </span>
+
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`font-bold px-2 py-0.5 rounded-full ${
+                            isSubmitted
+                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25'
+                              : darkMode
+                              ? 'bg-white/10 text-slate-200'
+                              : 'bg-slate-100 text-slate-700'
+                          }`}
+                        >
+                          {isSubmitted
+                            ? isEn
+                              ? 'Started'
+                              : 'Lancée'
+                            : isEn
+                            ? svc.statusEn
+                            : svc.statusFr}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSubmittedIds((prev) => ({
+                              ...prev,
+                              [svc.id]: true,
+                            }));
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[10px] font-bold shadow-xs hover:brightness-110 transition-all cursor-pointer"
+                        >
+                          <Zap className="w-3 h-3" />
+                          {isSubmitted
+                            ? isEn
+                              ? 'Active'
+                              : 'Actif'
+                            : isEn
+                            ? 'Quick Start'
+                            : 'Démarrer'}
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
                 </div>
-
-                <p
-                  className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
-                    darkMode ? 'text-slate-400' : 'text-slate-600'
-                  }`}
-                >
-                  {isEn ? svc.descriptionEn : svc.descriptionFr}
-                </p>
-
-                <div className="mt-3 flex items-center justify-between text-[11px]">
-                  <span className="inline-flex items-center gap-1 text-slate-400 font-medium">
-                    <Clock className="w-3.5 h-3.5" />
-                    {svc.estimatedTime}
-                  </span>
-                  <span
-                    className={`font-bold px-2.5 py-0.5 rounded-full ${
-                      isSubmitted
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25'
-                        : darkMode
-                        ? 'bg-white/10 text-slate-200'
-                        : 'bg-slate-100/90 text-slate-700'
-                    }`}
-                  >
-                    {isSubmitted
-                      ? isEn
-                        ? 'Request Started'
-                        : 'Demande lancée'
-                      : isEn
-                      ? svc.statusEn
-                      : svc.statusFr}
-                  </span>
-                </div>
-              </button>
+              </div>
             );
           })
         )}
