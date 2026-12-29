@@ -12,6 +12,13 @@ import { ProfileView } from './features/profile/ProfileView';
 import { AuthView, type AuthUser } from './features/auth/AuthView';
 import { CitizenDetailsFormModal } from './features/forms/CitizenDetailsFormModal';
 import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
+import {
+  deleteComparisonApi,
+  fetchUserStateApi,
+  saveComparisonApi,
+  toggleSavedServiceApi,
+  updateUserProfileApi,
+} from './services/api';
 import type {
   GovNotification,
   Language,
@@ -90,33 +97,90 @@ export function App() {
     }
   }, [savedComparisons]);
 
+  useEffect(() => {
+    if (!authUser?.email) return;
+    let cancelled = false;
+    void fetchUserStateApi(authUser.email).then((state) => {
+      if (!state || cancelled) return;
+      setFavoriteIds(state.savedServices);
+      setSavedComparisons(state.comparisons);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [authUser?.email]);
+
   const handleToggleFavorite = (serviceId: string) => {
     setFavoriteIds((prev) =>
       prev.includes(serviceId)
         ? prev.filter((id) => id !== serviceId)
         : [...prev, serviceId]
     );
+    if (authUser?.email) {
+      void toggleSavedServiceApi(authUser.email, serviceId).then((res) => {
+        if (res?.savedServices) {
+          setFavoriteIds(res.savedServices);
+        }
+      });
+    }
   };
 
   const handleSaveComparison = (title: string, serviceIds: string[]) => {
     const key = [...serviceIds].sort().join('|');
+    const newId = `cmp-${Date.now()}`;
+    const createdAt = new Date().toLocaleDateString();
     setSavedComparisons((prev) => {
       const exists = prev.some((c) => [...c.serviceIds].sort().join('|') === key);
       if (exists) return prev;
       return [
         {
-          id: `cmp-${Date.now()}`,
+          id: newId,
           title,
           serviceIds,
-          createdAt: new Date().toLocaleDateString(),
+          createdAt,
         },
         ...prev,
       ];
     });
+    if (authUser?.email) {
+      void saveComparisonApi({
+        email: authUser.email,
+        id: newId,
+        title,
+        serviceIds,
+        createdAt,
+      }).then((res) => {
+        if (res?.comparisons) {
+          setSavedComparisons(res.comparisons);
+        }
+      });
+    }
   };
 
   const handleRemoveComparison = (comparisonId: string) => {
     setSavedComparisons((prev) => prev.filter((c) => c.id !== comparisonId));
+    if (authUser?.email) {
+      void deleteComparisonApi(authUser.email, comparisonId).then((res) => {
+        if (res?.comparisons) {
+          setSavedComparisons(res.comparisons);
+        }
+      });
+    }
+  };
+
+  const handleUpdateCitizenDetails = (next: AuthUser) => {
+    const currentEmail = authUser?.email || next.email;
+    setAuthUser(next);
+    void updateUserProfileApi({
+      currentEmail,
+      email: next.email,
+      fullName: next.fullName,
+      province: next.province,
+    }).then((res) => {
+      if (res?.user) {
+        setAuthUser(res.user);
+      }
+    });
   };
 
   const handleSplashFinish = useCallback(() => {
@@ -234,7 +298,7 @@ export function App() {
                 citizenName={authUser.fullName}
                 citizenEmail={authUser.email}
                 citizenProvince={authUser.province}
-                onUpdateProfile={(next) => setAuthUser(next)}
+                onUpdateProfile={handleUpdateCitizenDetails}
                 onToggleLanguage={() =>
                   setLanguage((l) => (l === 'en' ? 'fr' : 'en'))
                 }
@@ -254,7 +318,7 @@ export function App() {
               initialProvince={authUser.province}
               onClose={() => setShowCitizenForm(false)}
               onSubmitSuccess={(data) =>
-                setAuthUser({
+                handleUpdateCitizenDetails({
                   fullName: data.fullName,
                   email: data.email,
                   province: data.province,

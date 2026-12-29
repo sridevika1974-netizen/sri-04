@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MapleLeafIcon } from '../../components/common/MapleLeafIcon';
+import { loginUserApi, registerUserApi } from '../../services/api';
 import type { Language } from '../../types/civicard';
 
 export interface AuthUser {
@@ -129,7 +130,7 @@ export function AuthView({
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
@@ -139,19 +140,45 @@ export function AuthView({
         : email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) ||
           'Maya Tremblay';
 
-    onAuthenticated({
-      fullName: derivedName,
-      email: email.trim(),
-      province,
-    });
+    const backendState =
+      mode === 'register'
+        ? await registerUserApi({
+            fullName: derivedName,
+            email: email.trim(),
+            province,
+            password,
+          })
+        : await loginUserApi({
+            email: email.trim(),
+            password,
+            fullName: derivedName,
+            province,
+          });
+
+    onAuthenticated(
+      backendState?.user ?? {
+        fullName: derivedName,
+        email: email.trim(),
+        province,
+      }
+    );
   };
 
-  const handleDemoLogin = () => {
-    onAuthenticated({
-      fullName: 'Maya Tremblay',
+  const handleDemoLogin = async () => {
+    const backendState = await loginUserApi({
       email: 'maya.tremblay@canada.ca',
+      fullName: 'Maya Tremblay',
       province: 'Ontario (ON)',
+      isDemo: true,
     });
+
+    onAuthenticated(
+      backendState?.user ?? {
+        fullName: 'Maya Tremblay',
+        email: 'maya.tremblay@canada.ca',
+        province: 'Ontario (ON)',
+      }
+    );
   };
 
   const switchMode = (nextMode: 'login' | 'register') => {
