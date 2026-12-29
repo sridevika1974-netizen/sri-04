@@ -96,7 +96,7 @@ export function UserActivityStats({
       </div>
 
       {/* 4 Compact KPI Cards */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
@@ -125,7 +125,7 @@ export function UserActivityStats({
       </div>
 
       {/* Weekly Activity Bar Chart + Service Breakdown Donut */}
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {/* Weekly Bar Chart */}
         <div
           className={`rounded-2xl p-3 border backdrop-blur-xl ${

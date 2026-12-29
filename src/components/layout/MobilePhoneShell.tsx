@@ -9,14 +9,14 @@ interface MobilePhoneShellProps {
 export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) {
   return (
     <div
-      className={`min-h-dvh w-full flex flex-col items-center justify-center sm:py-6 sm:px-4 relative overflow-hidden transition-colors duration-500 ${
+      className={`min-h-dvh w-full flex flex-col items-center justify-center md:py-4 md:px-4 lg:py-6 lg:px-6 relative overflow-hidden transition-colors duration-500 ${
         darkMode
           ? 'bg-gradient-to-br from-[#090617] via-[#17092b] to-[#081226]'
           : 'bg-gradient-to-br from-rose-100 via-indigo-100 to-cyan-100'
       }`}
     >
-      {/* Ambient Outer Glow Orbs (Desktop Backdrop) */}
-      <div className="hidden sm:block pointer-events-none fixed inset-0 overflow-hidden">
+      {/* Ambient Outer Glow Orbs (Tablet/Laptop/Desktop Backdrop) */}
+      <div className="hidden md:block pointer-events-none fixed inset-0 overflow-hidden">
         <div
           className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-45 ${
             darkMode ? 'bg-rose-600/30' : 'bg-rose-400/50'
@@ -34,17 +34,17 @@ export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) 
         />
       </div>
 
-      {/* Smartphone Device Frame */}
+      {/* Adaptive Device Frame: Full-bleed on Android/mobile, Tablet card on md, Wide App Shell on lg/xl */}
       <div
-        className={`relative z-10 w-full h-dvh sm:w-[406px] sm:h-[844px] sm:max-h-[93vh] sm:rounded-[50px] sm:p-[11px] shadow-2xl transition-all duration-300 ${
+        className={`relative z-10 w-full h-dvh md:max-w-3xl lg:max-w-6xl xl:max-w-7xl md:h-[92vh] md:rounded-[32px] md:p-[6px] shadow-2xl transition-all duration-300 ${
           darkMode
-            ? 'sm:bg-gradient-to-b sm:from-zinc-700 sm:via-zinc-800 sm:to-zinc-900 sm:ring-1 sm:ring-white/20 sm:shadow-black/90'
-            : 'sm:bg-gradient-to-b sm:from-slate-800 sm:via-zinc-900 sm:to-slate-950 sm:ring-1 sm:ring-white/40 sm:shadow-indigo-950/30'
+            ? 'md:bg-gradient-to-b md:from-zinc-700/70 md:via-zinc-800/70 md:to-zinc-900/70 md:ring-1 md:ring-white/20 md:shadow-black/90'
+            : 'md:bg-gradient-to-b md:from-white/80 md:via-white/60 md:to-indigo-100/70 md:ring-1 md:ring-white/80 md:shadow-indigo-950/20'
         }`}
       >
-        {/* Inner Phone Screen with Mesh Gradient */}
+        {/* Inner App Screen with Mesh Gradient */}
         <div
-          className={`relative w-full h-full sm:rounded-[40px] overflow-hidden flex flex-col transition-colors duration-300 ${
+          className={`relative w-full h-full md:rounded-[26px] overflow-hidden flex flex-col transition-colors duration-300 ${
             darkMode
               ? 'bg-[#0b0d1a] text-slate-100'
               : 'bg-[#f8faff] text-slate-900'
@@ -69,9 +69,9 @@ export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) 
             />
           </div>
 
-          {/* Phone Status Bar + Dynamic Island */}
+          {/* Mobile Status Bar + Dynamic Island (Mobile/Android only) */}
           <div
-            className={`relative z-20 shrink-0 px-6 pt-3 pb-2 flex items-center justify-between text-xs font-semibold select-none backdrop-blur-md ${
+            className={`md:hidden relative z-20 shrink-0 px-6 pt-3 pb-2 flex items-center justify-between text-xs font-semibold select-none backdrop-blur-md ${
               darkMode
                 ? 'bg-slate-950/50 text-slate-100'
                 : 'bg-white/60 text-slate-900'
@@ -95,9 +95,9 @@ export function MobilePhoneShell({ children, darkMode }: MobilePhoneShellProps) 
           {/* Main App Content Area */}
           {children}
 
-          {/* Home Indicator Bar */}
+          {/* Home Indicator Bar (Mobile only) */}
           <div
-            className={`hidden sm:flex relative z-20 shrink-0 justify-center py-2 backdrop-blur-xl ${
+            className={`hidden sm:flex md:hidden relative z-20 shrink-0 justify-center py-2 backdrop-blur-xl ${
               darkMode ? 'bg-slate-950/60' : 'bg-white/60'
             }`}
           >

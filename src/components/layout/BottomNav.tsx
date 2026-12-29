@@ -36,7 +36,7 @@ export function BottomNav({
 
   return (
     <div
-      className={`relative z-20 shrink-0 px-3 pt-1.5 pb-1.5 backdrop-blur-xl border-t ${
+      className={`lg:hidden relative z-20 shrink-0 px-3 pt-1.5 pb-1.5 backdrop-blur-xl border-t ${
         darkMode
           ? 'bg-slate-950/60 border-white/10'
           : 'bg-white/60 border-white/70'

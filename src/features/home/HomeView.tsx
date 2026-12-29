@@ -277,10 +277,10 @@ export function HomeView({
         </div>
 
         {/* Service Cards */}
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {filteredServices.length === 0 ? (
             <div
-              className={`rounded-2xl p-6 text-center border backdrop-blur-xl ${
+              className={`col-span-full rounded-2xl p-6 text-center border backdrop-blur-xl ${
                 darkMode
                   ? 'bg-white/5 border-white/10 text-slate-400'
                   : 'bg-white/75 border-white text-slate-500'
@@ -409,7 +409,7 @@ export function HomeView({
           </span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {BENEFIT_PAYMENTS.map((item) => (
             <div
               key={item.id}

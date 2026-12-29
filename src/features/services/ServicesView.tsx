@@ -253,9 +253,9 @@ export function ServicesView({
       )}
 
       {/* Service List with Icons, Descriptions & Quick Actions */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         {filtered.length === 0 ? (
-          <div className="text-center py-10 text-xs text-slate-400">
+          <div className="col-span-full text-center py-10 text-xs text-slate-400">
             {isEn ? 'No matching services found.' : 'Aucun service trouvé.'}
           </div>
         ) : (

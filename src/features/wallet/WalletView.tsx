@@ -58,7 +58,7 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
       </div>
 
       {/* Credential Cards */}
-      <div className="space-y-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {CITIZEN_CARDS.map((card) => {
           const isMasked = Boolean(card.maskedNumber) && !revealedIds[card.id];
           const displayNumber = isMasked ? card.maskedNumber : card.cardNumber;

@@ -4,6 +4,7 @@ import { TopHeader } from './components/layout/TopHeader';
 import { BottomNav } from './components/layout/BottomNav';
 import { SidebarDrawer } from './components/layout/SidebarDrawer';
 import { SplashScreen } from './components/layout/SplashScreen';
+import { Home, Wallet, Grid2x2, Bell, User, FileEdit, LogOut } from 'lucide-react';
 import { HomeView } from './features/home/HomeView';
 import { WalletView } from './features/wallet/WalletView';
 import { ServicesView } from './features/services/ServicesView';
@@ -236,7 +237,108 @@ export function App() {
         />
       ) : (
         <>
-          <main className="flex-1 overflow-y-auto no-scrollbar relative">
+          <div className="flex-1 flex min-h-0 overflow-hidden">
+            {/* Persistent Desktop/Laptop Sidebar Navigation */}
+            <aside
+              aria-label={language === 'en' ? 'Desktop Navigation' : 'Navigation bureau'}
+              className={`hidden lg:flex w-64 shrink-0 flex-col border-r p-3.5 gap-2 backdrop-blur-xl ${
+                darkMode
+                  ? 'bg-slate-950/45 border-white/10'
+                  : 'bg-white/60 border-slate-200/70'
+              }`}
+            >
+              <div
+                className={`p-3 rounded-2xl border mb-1 ${
+                  darkMode
+                    ? 'bg-white/5 border-white/10'
+                    : 'bg-gradient-to-br from-rose-50/80 via-white to-indigo-50/80 border-slate-200/70 shadow-xs'
+                }`}
+              >
+                <p className="text-xs font-bold truncate">{authUser.fullName}</p>
+                <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                  {authUser.province}
+                </p>
+              </div>
+
+              <nav className="flex-1 space-y-1">
+                {(
+                  [
+                    { id: 'home', en: 'Home Dashboard', fr: 'Tableau de bord', icon: Home },
+                    { id: 'wallet', en: 'Digital Wallet', fr: 'Portefeuille', icon: Wallet },
+                    { id: 'services', en: 'Gov Services', fr: 'Services gouv.', icon: Grid2x2 },
+                    { id: 'inbox', en: 'Notification Center', fr: 'Notifications', icon: Bell },
+                    { id: 'profile', en: 'Profile & Settings', fr: 'Profil', icon: User },
+                  ] as const
+                ).map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveTab(item.id)}
+                      className={`btn-press w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                        isActive
+                          ? 'bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 text-white shadow-md shadow-rose-500/25'
+                          : darkMode
+                          ? 'text-slate-300 hover:bg-white/8'
+                          : 'text-slate-700 hover:bg-slate-100/80'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4" />
+                        <span>{language === 'en' ? item.en : item.fr}</span>
+                      </span>
+                      {item.id === 'inbox' && unreadCount > 0 && (
+                        <span
+                          className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center ${
+                            isActive
+                              ? 'bg-white text-rose-600'
+                              : 'bg-rose-500 text-white'
+                          }`}
+                        >
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="pt-2 border-t border-slate-200/60 dark:border-white/10 space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowCitizenForm(true)}
+                  className={`btn-press w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
+                    darkMode
+                      ? 'hover:bg-white/8 text-slate-200'
+                      : 'hover:bg-slate-100 text-slate-700'
+                  }`}
+                >
+                  <FileEdit className="w-4 h-4 text-indigo-500" />
+                  <span>
+                    {language === 'en' ? 'Citizen Details' : 'Détails citoyen'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSidebarOpen(false);
+                    setAuthUser(null);
+                  }}
+                  className={`btn-press w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+                    darkMode
+                      ? 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300'
+                      : 'bg-rose-50 hover:bg-rose-100 text-rose-600'
+                  }`}
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Sign Out' : 'Déconnexion'}</span>
+                </button>
+              </div>
+            </aside>
+
+            <main className="flex-1 overflow-y-auto no-scrollbar relative">
             <div key={activeTab} className="animate-tab-enter">
               {activeTab === 'home' && (
               <HomeView
@@ -307,7 +409,8 @@ export function App() {
               />
             )}
             </div>
-          </main>
+            </main>
+          </div>
 
           {showCitizenForm && (
             <CitizenDetailsFormModal

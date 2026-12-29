@@ -32,7 +32,7 @@ export function TopHeader({
             type="button"
             onClick={onOpenMenu}
             aria-label={language === 'en' ? 'Open navigation menu' : 'Ouvrir le menu'}
-            className={`btn-press p-2 rounded-xl backdrop-blur-md cursor-pointer ${
+            className={`lg:hidden btn-press p-2 rounded-xl backdrop-blur-md cursor-pointer ${
               darkMode
                 ? 'bg-white/10 hover:bg-white/15 text-slate-100 ring-1 ring-white/15'
                 : 'bg-white/80 hover:bg-white text-slate-700 ring-1 ring-slate-200/80 shadow-xs'
