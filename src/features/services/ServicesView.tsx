@@ -16,18 +16,31 @@ import {
   ShieldCheck,
   FileCheck2,
   ClipboardList,
+  Heart,
+  Bookmark,
+  Trash2,
 } from 'lucide-react';
 import { GOV_SERVICES, filterGovServices } from '../../data/mockGovData';
 import { SmartSearchBar } from '../../components/common/SmartSearchBar';
 import { ServiceCompareModal } from './ServiceCompareModal';
 import { StepByStepGuidance } from './StepByStepGuidance';
-import type { GovService, Language, ServiceCategory } from '../../types/civicard';
+import type {
+  GovService,
+  Language,
+  SavedComparison,
+  ServiceCategory,
+} from '../../types/civicard';
 
 interface ServicesViewProps {
   language: Language;
   darkMode: boolean;
   initialServiceId: string | null;
   onClearInitialService: () => void;
+  favoriteIds: string[];
+  onToggleFavorite: (id: string) => void;
+  savedComparisons: SavedComparison[];
+  onSaveComparison: (title: string, serviceIds: string[]) => void;
+  onRemoveComparison: (id: string) => void;
 }
 
 const CATEGORY_ACCENTS: Record<
@@ -76,10 +89,16 @@ export function ServicesView({
   darkMode,
   initialServiceId,
   onClearInitialService,
+  favoriteIds,
+  onToggleFavorite,
+  savedComparisons,
+  onSaveComparison,
+  onRemoveComparison,
 }: ServicesViewProps) {
   const isEn = language === 'en';
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ServiceCategory>('all');
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [submittedIds, setSubmittedIds] = useState<Record<string, boolean>>({});
   const [manualService, setManualService] = useState<GovService | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -106,7 +125,10 @@ export function ServicesView({
     return null;
   }, [manualService, initialServiceId]);
 
-  const filtered = filterGovServices(GOV_SERVICES, query, category);
+  const baseFiltered = filterGovServices(GOV_SERVICES, query, category);
+  const filtered = onlyFavorites
+    ? baseFiltered.filter((s) => favoriteIds.includes(s.id))
+    : baseFiltered;
 
   const closeSheet = () => {
     setManualService(null);
@@ -131,23 +153,42 @@ export function ServicesView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (compareIds.length < 2) {
-              setCompareIds(['cra-tax', 'passport-renew']);
-            }
-            setIsComparing(true);
-          }}
-          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
-            darkMode
-              ? 'bg-white/10 hover:bg-white/15 text-slate-200 ring-1 ring-white/15'
-              : 'bg-white/85 hover:bg-white text-indigo-600 ring-1 ring-indigo-200 shadow-xs'
-          }`}
-        >
-          <GitCompareArrows className="w-3.5 h-3.5" />
-          {isEn ? 'Compare' : 'Comparer'}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setOnlyFavorites((v) => !v)}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+              onlyFavorites
+                ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm'
+                : darkMode
+                ? 'bg-white/10 hover:bg-white/15 text-slate-200 ring-1 ring-white/15'
+                : 'bg-white/85 hover:bg-white text-rose-600 ring-1 ring-rose-200 shadow-xs'
+            }`}
+          >
+            <Heart
+              className={`w-3.5 h-3.5 ${onlyFavorites ? 'fill-current' : ''}`}
+            />
+            <span>{favoriteIds.length}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (compareIds.length < 2) {
+                setCompareIds(['cra-tax', 'passport-renew']);
+              }
+              setIsComparing(true);
+            }}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+              darkMode
+                ? 'bg-white/10 hover:bg-white/15 text-slate-200 ring-1 ring-white/15'
+                : 'bg-white/85 hover:bg-white text-indigo-600 ring-1 ring-indigo-200 shadow-xs'
+            }`}
+          >
+            <GitCompareArrows className="w-3.5 h-3.5" />
+            {isEn ? 'Compare' : 'Comparer'}
+          </button>
+        </div>
       </div>
 
       {/* Smart Search Bar + Quick Suggestions + Category Pills */}
@@ -161,6 +202,55 @@ export function ServicesView({
         language={language}
         darkMode={darkMode}
       />
+
+      {/* Saved Comparisons Strip */}
+      {savedComparisons.length > 0 && (
+        <div
+          className={`rounded-2xl p-3 border backdrop-blur-xl space-y-2 ${
+            darkMode
+              ? 'bg-white/5 border-white/10'
+              : 'bg-white/80 border-white shadow-xs'
+          }`}
+        >
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <Bookmark className="w-3 h-3 text-indigo-500" />
+            <span>
+              {isEn ? 'Saved Comparisons' : 'Comparaisons enregistrées'}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {savedComparisons.map((cmp) => (
+              <div
+                key={cmp.id}
+                className={`shrink-0 flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-xl border text-[11px] font-semibold ${
+                  darkMode
+                    ? 'bg-indigo-500/15 border-indigo-400/30 text-indigo-200'
+                    : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCompareIds(cmp.serviceIds);
+                    setIsComparing(true);
+                  }}
+                  className="hover:underline cursor-pointer"
+                >
+                  {cmp.title}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRemoveComparison(cmp.id)}
+                  aria-label="Remove saved comparison"
+                  className="p-0.5 rounded-full hover:bg-rose-500/20 text-rose-500 cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Service List with Icons, Descriptions & Quick Actions */}
       <div className="space-y-3">
@@ -203,7 +293,28 @@ export function ServicesView({
                       >
                         {isEn ? svc.departmentEn : svc.departmentFr}
                       </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleFavorite(svc.id);
+                          }}
+                          aria-label="Toggle favorite service"
+                          className={`p-1 rounded-full transition-colors cursor-pointer ${
+                            favoriteIds.includes(svc.id)
+                              ? 'text-rose-500 bg-rose-500/10'
+                              : 'text-slate-400 hover:text-rose-500'
+                          }`}
+                        >
+                          <Heart
+                            className={`w-3.5 h-3.5 ${
+                              favoriteIds.includes(svc.id) ? 'fill-current' : ''
+                            }`}
+                          />
+                        </button>
+                        <ChevronRight className="w-4 h-4 text-slate-400" />
+                      </div>
                     </div>
 
                     <h2 className="font-display text-sm font-bold mt-1 leading-snug">
@@ -332,6 +443,8 @@ export function ServicesView({
           services={compareServices}
           language={language}
           darkMode={darkMode}
+          savedComparisons={savedComparisons}
+          onSaveComparison={onSaveComparison}
           onClose={() => setIsComparing(false)}
           onRemoveService={(id) =>
             setCompareIds((prev) => prev.filter((item) => item !== id))

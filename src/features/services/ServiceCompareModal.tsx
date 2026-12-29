@@ -9,13 +9,22 @@ import {
   FileText,
   Trophy,
   ArrowRight,
+  Bookmark,
+  BookmarkCheck,
 } from 'lucide-react';
-import type { GovService, Language, ServiceCategory } from '../../types/civicard';
+import type {
+  GovService,
+  Language,
+  SavedComparison,
+  ServiceCategory,
+} from '../../types/civicard';
 
 interface ServiceCompareModalProps {
   services: GovService[];
   language: Language;
   darkMode: boolean;
+  savedComparisons: SavedComparison[];
+  onSaveComparison: (title: string, serviceIds: string[]) => void;
   onClose: () => void;
   onRemoveService: (id: string) => void;
   onChooseService: (service: GovService) => void;
@@ -99,12 +108,29 @@ export function ServiceCompareModal({
   services,
   language,
   darkMode,
+  savedComparisons,
+  onSaveComparison,
   onClose,
   onRemoveService,
   onChooseService,
 }: ServiceCompareModalProps) {
   const isEn = language === 'en';
   const [onlyDifferences, setOnlyDifferences] = useState(false);
+
+  const currentKey = [...services.map((s) => s.id)].sort().join('|');
+  const isAlreadySaved = savedComparisons.some(
+    (c) => [...c.serviceIds].sort().join('|') === currentKey
+  );
+
+  const handleSave = () => {
+    const title = services
+      .map((s) => (isEn ? s.titleEn.split(' ')[0] : s.titleFr.split(' ')[0]))
+      .join(' vs ');
+    onSaveComparison(
+      title,
+      services.map((s) => s.id)
+    );
+  };
 
   const rowsWithDiff = COMPARE_ROWS.map((row) => {
     const values = services.map((s) => row.getValue(s, isEn));
@@ -190,19 +216,44 @@ export function ServiceCompareModal({
             {isEn ? 'Smart highlights active' : 'Surlignage intelligent actif'}
           </span>
 
-          <button
-            type="button"
-            onClick={() => setOnlyDifferences((v) => !v)}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-              onlyDifferences
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs'
-                : darkMode
-                ? 'bg-white/10 text-slate-300'
-                : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            {isEn ? 'Only Differences' : 'Différences seulement'}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={isAlreadySaved}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
+                isAlreadySaved
+                  ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-default'
+                  : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs cursor-pointer'
+              }`}
+            >
+              {isAlreadySaved ? (
+                <>
+                  <BookmarkCheck className="w-3 h-3" />
+                  {isEn ? 'Saved' : 'Enregistré'}
+                </>
+              ) : (
+                <>
+                  <Bookmark className="w-3 h-3" />
+                  {isEn ? 'Save' : 'Enregistrer'}
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlyDifferences((v) => !v)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                onlyDifferences
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs'
+                  : darkMode
+                  ? 'bg-white/10 text-slate-300'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
+              {isEn ? 'Diffs Only' : 'Différences'}
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Comparison Body */}

@@ -13,6 +13,7 @@ import {
   Briefcase,
   Gift,
   ChevronRight,
+  Heart,
 } from 'lucide-react';
 import {
   BENEFIT_PAYMENTS,
@@ -31,6 +32,8 @@ interface HomeViewProps {
   onNavigate: (tab: TabId) => void;
   onOpenQuickService: (serviceId: string) => void;
   onOpenCitizenForm: () => void;
+  favoriteIds: string[];
+  onToggleFavorite: (id: string) => void;
 }
 
 const SERVICE_CARD_THEMES: Record<
@@ -82,6 +85,8 @@ export function HomeView({
   onNavigate,
   onOpenQuickService,
   onOpenCitizenForm,
+  favoriteIds,
+  onToggleFavorite,
 }: HomeViewProps) {
   const isEn = language === 'en';
   const [searchQuery, setSearchQuery] = useState('');
@@ -310,7 +315,35 @@ export function HomeView({
                       >
                         {isEn ? svc.departmentEn : svc.departmentFr}
                       </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          aria-label="Toggle favorite"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleFavorite(svc.id);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation();
+                              onToggleFavorite(svc.id);
+                            }
+                          }}
+                          className={`p-1 rounded-full transition-colors cursor-pointer ${
+                            favoriteIds.includes(svc.id)
+                              ? 'text-rose-500 bg-rose-500/10'
+                              : 'text-slate-400 hover:text-rose-500'
+                          }`}
+                        >
+                          <Heart
+                            className={`w-3.5 h-3.5 ${
+                              favoriteIds.includes(svc.id) ? 'fill-current' : ''
+                            }`}
+                          />
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-slate-400" />
+                      </div>
                     </div>
 
                     <h3 className="font-display text-sm font-bold mt-1 leading-snug">

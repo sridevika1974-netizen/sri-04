@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { MobilePhoneShell } from './components/layout/MobilePhoneShell';
 import { TopHeader } from './components/layout/TopHeader';
 import { BottomNav } from './components/layout/BottomNav';
@@ -11,7 +11,12 @@ import { ProfileView } from './features/profile/ProfileView';
 import { AuthView, type AuthUser } from './features/auth/AuthView';
 import { CitizenDetailsFormModal } from './features/forms/CitizenDetailsFormModal';
 import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
-import type { GovNotification, Language, TabId } from './types/civicard';
+import type {
+  GovNotification,
+  Language,
+  SavedComparison,
+  TabId,
+} from './types/civicard';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('home');
@@ -24,6 +29,74 @@ export function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [showCitizenForm, setShowCitizenForm] = useState(false);
+
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('civicard_favorites');
+      return raw ? (JSON.parse(raw) as string[]) : ['cra-tax'];
+    } catch {
+      return ['cra-tax'];
+    }
+  });
+
+  const [savedComparisons, setSavedComparisons] = useState<SavedComparison[]>(
+    () => {
+      try {
+        const raw = localStorage.getItem('civicard_saved_comparisons');
+        return raw ? (JSON.parse(raw) as SavedComparison[]) : [];
+      } catch {
+        return [];
+      }
+    }
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('civicard_favorites', JSON.stringify(favoriteIds));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [favoriteIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'civicard_saved_comparisons',
+        JSON.stringify(savedComparisons)
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [savedComparisons]);
+
+  const handleToggleFavorite = (serviceId: string) => {
+    setFavoriteIds((prev) =>
+      prev.includes(serviceId)
+        ? prev.filter((id) => id !== serviceId)
+        : [...prev, serviceId]
+    );
+  };
+
+  const handleSaveComparison = (title: string, serviceIds: string[]) => {
+    const key = [...serviceIds].sort().join('|');
+    setSavedComparisons((prev) => {
+      const exists = prev.some((c) => [...c.serviceIds].sort().join('|') === key);
+      if (exists) return prev;
+      return [
+        {
+          id: `cmp-${Date.now()}`,
+          title,
+          serviceIds,
+          createdAt: new Date().toLocaleDateString(),
+        },
+        ...prev,
+      ];
+    });
+  };
+
+  const handleRemoveComparison = (comparisonId: string) => {
+    setSavedComparisons((prev) => prev.filter((c) => c.id !== comparisonId));
+  };
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
@@ -80,6 +153,8 @@ export function App() {
                 darkMode={darkMode}
                 citizenName={authUser.fullName}
                 citizenProvince={authUser.province}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={handleToggleFavorite}
                 onNavigate={setActiveTab}
                 onOpenQuickService={handleOpenQuickService}
                 onOpenCitizenForm={() => setShowCitizenForm(true)}
@@ -96,6 +171,11 @@ export function App() {
                 darkMode={darkMode}
                 initialServiceId={selectedServiceId}
                 onClearInitialService={() => setSelectedServiceId(null)}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={handleToggleFavorite}
+                savedComparisons={savedComparisons}
+                onSaveComparison={handleSaveComparison}
+                onRemoveComparison={handleRemoveComparison}
               />
             )}
 

@@ -2,6 +2,13 @@ export type Language = 'en' | 'fr';
 
 export type TabId = 'home' | 'wallet' | 'services' | 'inbox' | 'profile';
 
+export interface SavedComparison {
+  id: string;
+  title: string;
+  serviceIds: string[];
+  createdAt: string;
+}
+
 export type ServiceCategory =
   | 'all'
   | 'tax'
