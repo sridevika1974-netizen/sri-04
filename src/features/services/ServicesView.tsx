@@ -393,6 +393,10 @@ export function ServicesView({
           onRemoveService={(id) =>
             setCompareIds((prev) => prev.filter((item) => item !== id))
           }
+          onChooseService={(svc) => {
+            setIsComparing(false);
+            setManualService(svc);
+          }}
         />
       )}
 
