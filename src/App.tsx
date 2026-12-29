@@ -22,7 +22,16 @@ import type {
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('home');
   const [language, setLanguage] = useState<Language>('en');
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('civicard_theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    } catch {
+      return false;
+    }
+  });
   const [notifications, setNotifications] = useState<GovNotification[]>(
     INITIAL_NOTIFICATIONS
   );
@@ -51,6 +60,16 @@ export function App() {
       }
     }
   );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+    try {
+      localStorage.setItem('civicard_theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     try {

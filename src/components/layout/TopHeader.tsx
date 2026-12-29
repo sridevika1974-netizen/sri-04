@@ -83,14 +83,43 @@ export function TopHeader({
         <button
           type="button"
           onClick={onToggleDarkMode}
-          aria-label="Toggle theme"
-          className={`btn-press p-2 rounded-full backdrop-blur-md cursor-pointer ${
+          aria-label={
+            darkMode
+              ? language === 'en'
+                ? 'Switch to light theme'
+                : 'Passer au thème clair'
+              : language === 'en'
+              ? 'Switch to dark theme'
+              : 'Passer au thème sombre'
+          }
+          aria-pressed={darkMode}
+          title={
+            darkMode
+              ? language === 'en'
+                ? 'Light mode'
+                : 'Mode clair'
+              : language === 'en'
+              ? 'Dark mode'
+              : 'Mode sombre'
+          }
+          className={`btn-press flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md cursor-pointer ${
             darkMode
               ? 'bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 ring-1 ring-amber-400/30'
               : 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 ring-1 ring-indigo-500/20'
           }`}
         >
-          {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          <span className="transition-transform duration-300">
+            {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </span>
+          <span>
+            {darkMode
+              ? language === 'en'
+                ? 'Light'
+                : 'Clair'
+              : language === 'en'
+              ? 'Dark'
+              : 'Sombre'}
+          </span>
         </button>
       </div>
     </header>
