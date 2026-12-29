@@ -50,6 +50,13 @@ const COMPARE_ROWS: CompareRow[] = [
       `${s.stepsEn.length} ${isEn ? 'steps' : 'étapes'}`,
   },
   {
+    key: 'docs',
+    labelEn: 'Required Docs',
+    labelFr: 'Documents requis',
+    getValue: (s, isEn) =>
+      `${s.requiredDocsEn.length} ${isEn ? 'documents' : 'documents'}`,
+  },
+  {
     key: 'online',
     labelEn: 'Online Access',
     labelFr: 'Accès en ligne',

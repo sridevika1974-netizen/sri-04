@@ -44,6 +44,12 @@ export interface GovService {
   statusFr: string;
   stepsEn: string[];
   stepsFr: string[];
+  eligibilityEn: string[];
+  eligibilityFr: string[];
+  requiredDocsEn: string[];
+  requiredDocsFr: string[];
+  requirementsEn: string[];
+  requirementsFr: string[];
   onlineAvailable: boolean;
 }
 

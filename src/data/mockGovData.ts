@@ -145,6 +145,34 @@ export const GOV_SERVICES: GovService[] = [
       'Consulter le plafond CELI (7 000 $ pour 2026)',
       'Télécharger l’avis de cotisation PDF',
     ],
+    eligibilityEn: [
+      'Canadian resident for tax purposes',
+      'Filed at least one prior T1 Income Tax return',
+    ],
+    eligibilityFr: [
+      'Résident canadien aux fins de l’impôt',
+      'Avoir produit au moins une déclaration T1 antérieure',
+    ],
+    requiredDocsEn: [
+      'Social Insurance Number (SIN)',
+      'Prior year Notice of Assessment (Line 15000)',
+      'T4 / T5 slips from employers or banks',
+    ],
+    requiredDocsFr: [
+      'Numéro d’assurance sociale (NAS)',
+      'Avis de cotisation de l’année précédente',
+      'Feuillets T4 / T5',
+    ],
+    requirementsEn: [
+      'Verified GCKey or Sign-In Partner account',
+      '2-step verification (SMS or Authenticator)',
+      'Fee: Free ($0.00 CAD)',
+    ],
+    requirementsFr: [
+      'Compte CléGC ou Partenaire de connexion vérifié',
+      'Vérification en 2 étapes',
+      'Frais : Gratuit (0,00 $ CAD)',
+    ],
     onlineAvailable: true,
   },
   {
@@ -170,6 +198,36 @@ export const GOV_SERVICES: GovService[] = [
       'Confirmer les détails du passeport actuel',
       'Téléverser une photo numérique conforme',
       'Payer les frais de 160 $ CAD',
+    ],
+    eligibilityEn: [
+      'Canadian citizen aged 16 or older',
+      'Previous 5- or 10-year passport issued within last 15 years',
+      'Name, sex, and date of birth remain unchanged',
+    ],
+    eligibilityFr: [
+      'Citoyen canadien âgé de 16 ans ou plus',
+      'Passeport précédent émis au cours des 15 dernières années',
+      'Nom et date de naissance inchangés',
+    ],
+    requiredDocsEn: [
+      'Most recent Canadian Passport (GA492817)',
+      'Digital passport photo (taken within 6 months)',
+      '2 personal references (not family members)',
+    ],
+    requiredDocsFr: [
+      'Passeport canadien le plus récent (GA492817)',
+      'Photo numérique conforme (moins de 6 mois)',
+      '2 répondants (hors famille)',
+    ],
+    requirementsEn: [
+      'Fee: $160.00 CAD (10-year) via Visa/Mastercard/Interac',
+      'Canadian mailing address for Canada Post delivery',
+      'No guarantor required for simplified renewal',
+    ],
+    requirementsFr: [
+      'Frais : 160,00 $ CAD (10 ans)',
+      'Adresse postale canadienne',
+      'Aucun répondant requis pour le renouvellement simplifié',
     ],
     onlineAvailable: true,
   },
@@ -197,6 +255,36 @@ export const GOV_SERVICES: GovService[] = [
       'Remplir le questionnaire de disponibilité',
       'Confirmer le dépôt direct',
     ],
+    eligibilityEn: [
+      'Lost employment through no fault of your own',
+      '420–700 insurable hours in the last 52 weeks',
+      'Ready, willing, and capable of working each day',
+    ],
+    eligibilityFr: [
+      'Perte d’emploi sans faute de votre part',
+      '420 à 700 heures assurables au cours des 52 dernières semaines',
+      'Disponible et apte au travail chaque jour',
+    ],
+    requiredDocsEn: [
+      'Social Insurance Number (SIN)',
+      'Record of Employment (ROE) from employer(s)',
+      'Direct deposit banking transit & account number',
+    ],
+    requiredDocsFr: [
+      'Numéro d’assurance sociale (NAS)',
+      'Relevé d’emploi (RE) de l’employeur',
+      'Spécimen de chèque / dépôt direct',
+    ],
+    requirementsEn: [
+      'Apply within 4 weeks of last day of work',
+      'Submit bi-weekly online availability reports',
+      'Fee: Free ($0.00 CAD)',
+    ],
+    requirementsFr: [
+      'Postuler dans les 4 semaines suivant le dernier jour travaillé',
+      'Soumettre des déclarations aux deux semaines',
+      'Frais : Gratuit (0,00 $ CAD)',
+    ],
     onlineAvailable: true,
   },
   {
@@ -223,6 +311,32 @@ export const GOV_SERVICES: GovService[] = [
       'Exporter le code QR SMART Health',
       'Prendre rendez-vous en pharmacie',
     ],
+    eligibilityEn: [
+      'Active provincial health insurance coverage (e.g., OHIP)',
+      'Primary residence in Ontario for 153+ days/year',
+    ],
+    eligibilityFr: [
+      'Couverture santé provinciale active (ASSU)',
+      'Résidence principale en Ontario 153+ jours/an',
+    ],
+    requiredDocsEn: [
+      'Provincial Health Card (with 2-letter version code)',
+      'Government-issued photo ID (for clinic check-in)',
+    ],
+    requiredDocsFr: [
+      'Carte Santé provinciale (avec code de version)',
+      'Pièce d’identité avec photo',
+    ],
+    requirementsEn: [
+      'Valid version code on health card',
+      'Consent for digital immunization registry sync',
+      'Fee: Free ($0.00 CAD)',
+    ],
+    requirementsFr: [
+      'Code de version valide sur la carte santé',
+      'Consentement au registre numérique',
+      'Frais : Gratuit (0,00 $ CAD)',
+    ],
     onlineAvailable: true,
   },
   {
@@ -248,6 +362,34 @@ export const GOV_SERVICES: GovService[] = [
       'Répondre à 4 questions sur le ménage',
       'Voir les programmes fédéraux admissibles',
       'Postuler avec votre NAS prérempli',
+    ],
+    eligibilityEn: [
+      'Canadian citizen, permanent resident, or protected person',
+      'Age 19+ (or parent/spouse for child & family credits)',
+    ],
+    eligibilityFr: [
+      'Citoyen canadien, résident permanent ou personne protégée',
+      '19 ans et plus (ou parent/conjoint)',
+    ],
+    requiredDocsEn: [
+      'Social Insurance Number (SIN)',
+      'Latest CRA Notice of Assessment (family net income)',
+      'Direct deposit banking details',
+    ],
+    requiredDocsFr: [
+      'Numéro d’assurance sociale (NAS)',
+      'Dernier avis de cotisation de l’ARC',
+      'Coordonnées de dépôt direct',
+    ],
+    requirementsEn: [
+      'Up-to-date annual income tax filing with CRA',
+      'Current marital status & dependent info',
+      'Fee: Free ($0.00 CAD)',
+    ],
+    requirementsFr: [
+      'Déclaration de revenus annuelle à jour auprès de l’ARC',
+      'État civil et personnes à charge à jour',
+      'Frais : Gratuit (0,00 $ CAD)',
     ],
     onlineAvailable: true,
   },

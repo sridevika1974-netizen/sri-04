@@ -14,6 +14,9 @@ import {
   Zap,
   GitCompareArrows,
   Check,
+  ShieldCheck,
+  FileCheck2,
+  ClipboardList,
 } from 'lucide-react';
 import { GOV_SERVICES } from '../../data/mockGovData';
 import { ServiceCompareModal } from './ServiceCompareModal';
@@ -275,7 +278,8 @@ export function ServicesView({
                     <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
                       <span className="inline-flex items-center gap-1 text-slate-400 font-medium">
                         <Clock className="w-3.5 h-3.5" />
-                        {svc.estimatedTime}
+                        {svc.estimatedTime} • {svc.requiredDocsEn.length}{' '}
+                        {isEn ? 'docs' : 'docs'}
                       </span>
 
                       <div className="flex items-center gap-1.5">
@@ -392,17 +396,17 @@ export function ServicesView({
         />
       )}
 
-      {/* Interactive Service Action Sheet */}
+      {/* Interactive Service Action Sheet with Eligibility, Docs & Requirements */}
       {activeService && (
         <div className="fixed sm:absolute inset-0 z-30 bg-black/55 backdrop-blur-sm flex items-end justify-center p-3">
           <div
-            className={`w-full rounded-3xl p-4 shadow-2xl border backdrop-blur-2xl ${
+            className={`w-full max-h-[88%] flex flex-col rounded-3xl shadow-2xl border backdrop-blur-2xl overflow-hidden ${
               darkMode
-                ? 'bg-slate-900/90 border-white/15 text-slate-100'
+                ? 'bg-slate-900/95 border-white/15 text-slate-100'
                 : 'bg-white/95 border-white text-slate-900'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-white/10">
+            <div className="p-4 pb-3 border-b border-slate-200/70 dark:border-white/10 flex items-start justify-between gap-2 shrink-0">
               <div>
                 <span className="text-[10px] font-bold uppercase text-rose-500">
                   {isEn ? activeService.departmentEn : activeService.departmentFr}
@@ -420,47 +424,136 @@ export function ServicesView({
               </button>
             </div>
 
-            <p
-              className={`text-xs mt-3 leading-relaxed ${
-                darkMode ? 'text-slate-300' : 'text-slate-600'
-              }`}
-            >
-              {isEn ? activeService.descriptionEn : activeService.descriptionFr}
-            </p>
-
-            <div className="mt-3.5 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                {isEn ? 'Digital Process Steps' : 'Étapes numériques'}
+            <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+              <p
+                className={`text-xs leading-relaxed ${
+                  darkMode ? 'text-slate-300' : 'text-slate-600'
+                }`}
+              >
+                {isEn ? activeService.descriptionEn : activeService.descriptionFr}
               </p>
-              {(isEn ? activeService.stepsEn : activeService.stepsFr).map((step, i) => (
-                <div key={step} className="flex items-start gap-2.5 text-xs">
-                  <span className="w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 shadow-xs">
-                    {i + 1}
-                  </span>
-                  <span className="pt-0.5">{step}</span>
+
+              {/* Service Eligibility */}
+              <div
+                className={`rounded-2xl p-3 border ${
+                  darkMode
+                    ? 'bg-emerald-500/10 border-emerald-400/25'
+                    : 'bg-emerald-50/80 border-emerald-200/80'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Service Eligibility' : 'Admissibilité'}</span>
                 </div>
-              ))}
+                <ul className="space-y-1.5">
+                  {(isEn
+                    ? activeService.eligibilityEn
+                    : activeService.eligibilityFr
+                  ).map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-xs">
+                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Required Documents */}
+              <div
+                className={`rounded-2xl p-3 border ${
+                  darkMode
+                    ? 'bg-blue-500/10 border-blue-400/25'
+                    : 'bg-blue-50/80 border-blue-200/80'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+                  <FileCheck2 className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Required Documents' : 'Documents requis'}</span>
+                </div>
+                <ul className="space-y-1.5">
+                  {(isEn
+                    ? activeService.requiredDocsEn
+                    : activeService.requiredDocsFr
+                  ).map((doc) => (
+                    <li key={doc} className="flex items-start gap-2 text-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Application Requirements */}
+              <div
+                className={`rounded-2xl p-3 border ${
+                  darkMode
+                    ? 'bg-violet-500/10 border-violet-400/25'
+                    : 'bg-violet-50/80 border-violet-200/80'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-2">
+                  <ClipboardList className="w-3.5 h-3.5" />
+                  <span>
+                    {isEn ? 'Application Requirements' : 'Exigences de la demande'}
+                  </span>
+                </div>
+                <ul className="space-y-1.5">
+                  {(isEn
+                    ? activeService.requirementsEn
+                    : activeService.requirementsFr
+                  ).map((req) => (
+                    <li key={req} className="flex items-start gap-2 text-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0 mt-1.5" />
+                      <span>{req}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Digital Process Steps */}
+              <div className="space-y-2 pt-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  {isEn ? 'Digital Process Steps' : 'Étapes numériques'}
+                </p>
+                {(isEn ? activeService.stepsEn : activeService.stepsFr).map(
+                  (step, i) => (
+                    <div key={step} className="flex items-start gap-2.5 text-xs">
+                      <span className="w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 shadow-xs">
+                        {i + 1}
+                      </span>
+                      <span className="pt-0.5">{step}</span>
+                    </div>
+                  )
+                )}
+              </div>
             </div>
 
-            {submittedIds[activeService.id] ? (
-              <div className="mt-4 p-3 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-1 ring-emerald-500/25 text-xs font-bold flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-4 h-4" />
-                {isEn
-                  ? 'Authenticated session launched with GCKey!'
-                  : 'Session authentifiée lancée avec CléGC !'}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() =>
-                  setSubmittedIds((prev) => ({ ...prev, [activeService.id]: true }))
-                }
-                className="w-full mt-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/30 transition-all cursor-pointer"
-              >
-                <span>{isEn ? 'Continue with GCKey' : 'Continuer avec CléGC'}</span>
-                <ExternalLink className="w-4 h-4" />
-              </button>
-            )}
+            <div className="p-4 pt-2 border-t border-slate-200/70 dark:border-white/10 shrink-0">
+              {submittedIds[activeService.id] ? (
+                <div className="p-3 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-1 ring-emerald-500/25 text-xs font-bold flex items-center justify-center gap-2">
+                  <CheckCircle2 className="w-4 h-4" />
+                  {isEn
+                    ? 'Authenticated session launched with GCKey!'
+                    : 'Session authentifiée lancée avec CléGC !'}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSubmittedIds((prev) => ({
+                      ...prev,
+                      [activeService.id]: true,
+                    }))
+                  }
+                  className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 via-[#d80621] to-pink-600 hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/30 transition-all cursor-pointer"
+                >
+                  <span>
+                    {isEn ? 'Continue with GCKey' : 'Continuer avec CléGC'}
+                  </span>
+                  <ExternalLink className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
