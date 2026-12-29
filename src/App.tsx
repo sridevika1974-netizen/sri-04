@@ -7,6 +7,7 @@ import { HomeView } from './features/home/HomeView';
 import { WalletView } from './features/wallet/WalletView';
 import { ServicesView } from './features/services/ServicesView';
 import { InboxView } from './features/inbox/InboxView';
+import { ProfileView } from './features/profile/ProfileView';
 import { AuthView, type AuthUser } from './features/auth/AuthView';
 import { CitizenDetailsFormModal } from './features/forms/CitizenDetailsFormModal';
 import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
@@ -111,6 +112,22 @@ export function App() {
                   handleOpenQuickService('passport-renew')
                 }
                 onOpenCitizenForm={() => setShowCitizenForm(true)}
+                onSignOut={() => setAuthUser(null)}
+              />
+            )}
+
+            {activeTab === 'profile' && (
+              <ProfileView
+                language={language}
+                darkMode={darkMode}
+                citizenName={authUser.fullName}
+                citizenEmail={authUser.email}
+                citizenProvince={authUser.province}
+                onUpdateProfile={(next) => setAuthUser(next)}
+                onToggleLanguage={() =>
+                  setLanguage((l) => (l === 'en' ? 'fr' : 'en'))
+                }
+                onToggleDarkMode={() => setDarkMode((d) => !d)}
                 onSignOut={() => setAuthUser(null)}
               />
             )}

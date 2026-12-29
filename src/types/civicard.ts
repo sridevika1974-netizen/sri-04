@@ -1,6 +1,6 @@
 export type Language = 'en' | 'fr';
 
-export type TabId = 'home' | 'wallet' | 'services' | 'inbox';
+export type TabId = 'home' | 'wallet' | 'services' | 'inbox' | 'profile';
 
 export type ServiceCategory =
   | 'all'

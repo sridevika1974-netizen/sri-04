@@ -1,4 +1,4 @@
-import { Home, Wallet, Grid2x2, Bell } from 'lucide-react';
+import { Home, Wallet, Grid2x2, Bell, User } from 'lucide-react';
 import type { Language, TabId } from '../../types/civicard';
 
 interface BottomNavProps {
@@ -26,6 +26,7 @@ export function BottomNav({
     { id: 'wallet', labelEn: 'Wallet', labelFr: 'Portefeuille', icon: Wallet },
     { id: 'services', labelEn: 'Services', labelFr: 'Services', icon: Grid2x2 },
     { id: 'inbox', labelEn: 'Inbox', labelFr: 'Boîte', icon: Bell },
+    { id: 'profile', labelEn: 'Profile', labelFr: 'Profil', icon: User },
   ];
 
   return (
