@@ -32,7 +32,7 @@ export function TopHeader({
             type="button"
             onClick={onOpenMenu}
             aria-label={language === 'en' ? 'Open navigation menu' : 'Ouvrir le menu'}
-            className={`p-2 rounded-xl backdrop-blur-md transition-all duration-200 active:scale-90 cursor-pointer ${
+            className={`btn-press p-2 rounded-xl backdrop-blur-md cursor-pointer ${
               darkMode
                 ? 'bg-white/10 hover:bg-white/15 text-slate-100 ring-1 ring-white/15'
                 : 'bg-white/80 hover:bg-white text-slate-700 ring-1 ring-slate-200/80 shadow-xs'
@@ -70,7 +70,7 @@ export function TopHeader({
           type="button"
           onClick={onToggleLanguage}
           aria-label="Switch language"
-          className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
+          className={`btn-press flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md cursor-pointer ${
             darkMode
               ? 'bg-white/10 hover:bg-white/15 text-slate-100 ring-1 ring-white/15'
               : 'bg-white/80 hover:bg-white text-slate-700 ring-1 ring-slate-200/80 shadow-xs'
@@ -84,7 +84,7 @@ export function TopHeader({
           type="button"
           onClick={onToggleDarkMode}
           aria-label="Toggle theme"
-          className={`p-2 rounded-full backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
+          className={`btn-press p-2 rounded-full backdrop-blur-md cursor-pointer ${
             darkMode
               ? 'bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 ring-1 ring-amber-400/30'
               : 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 ring-1 ring-indigo-500/20'

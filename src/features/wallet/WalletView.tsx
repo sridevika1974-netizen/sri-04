@@ -68,7 +68,7 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
           return (
             <div
               key={card.id}
-              className={`rounded-3xl p-4 text-white bg-gradient-to-br ${gradient} shadow-xl shadow-slate-900/20 ring-1 ring-white/25 relative overflow-hidden transition-transform hover:scale-[1.01]`}
+              className={`card-interactive rounded-3xl p-4 text-white bg-gradient-to-br ${gradient} shadow-xl shadow-slate-900/20 ring-1 ring-white/25 relative overflow-hidden`}
             >
               {/* Glossy Diagonal Shine */}
               <div className="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/15 blur-2xl" />
@@ -103,7 +103,7 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
                         type="button"
                         onClick={() => toggleReveal(card.id)}
                         aria-label="Toggle number visibility"
-                        className="p-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors cursor-pointer"
+                        className="btn-press p-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-sm cursor-pointer"
                       >
                         {isMasked ? (
                           <Eye className="w-3.5 h-3.5" />

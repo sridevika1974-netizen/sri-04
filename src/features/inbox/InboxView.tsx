@@ -109,7 +109,7 @@ export function InboxView({
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer"
+            className="btn-press shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 cursor-pointer"
           >
             <CheckCheck className="w-3.5 h-3.5" />
             {isEn ? 'Mark all' : 'Tout lire'}

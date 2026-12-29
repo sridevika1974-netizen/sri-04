@@ -154,7 +154,8 @@ export function App() {
       ) : (
         <>
           <main className="flex-1 overflow-y-auto no-scrollbar relative">
-            {activeTab === 'home' && (
+            <div key={activeTab} className="animate-tab-enter">
+              {activeTab === 'home' && (
               <HomeView
                 language={language}
                 darkMode={darkMode}
@@ -222,6 +223,7 @@ export function App() {
                 onSignOut={() => setAuthUser(null)}
               />
             )}
+            </div>
           </main>
 
           {showCitizenForm && (

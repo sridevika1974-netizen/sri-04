@@ -165,7 +165,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigate('wallet')}
-            className="text-xs font-bold bg-white/95 hover:bg-white text-rose-600 px-3.5 py-1.5 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
+            className="btn-press btn-shimmer text-xs font-bold bg-white/95 hover:bg-white text-rose-600 px-3.5 py-1.5 rounded-xl shadow-md cursor-pointer"
           >
             {isEn ? 'Open ID' : 'Ouvrir ID'}
           </button>
@@ -207,7 +207,7 @@ export function HomeView({
       <button
         type="button"
         onClick={() => onOpenQuickService('passport-renew')}
-        className={`w-full text-left rounded-2xl p-3.5 border backdrop-blur-xl flex items-start gap-3 transition-all active:scale-[0.99] cursor-pointer ${
+        className={`card-interactive w-full text-left rounded-2xl p-3.5 border backdrop-blur-xl flex items-start gap-3 cursor-pointer ${
           darkMode
             ? 'bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-rose-500/10 border-amber-400/30 hover:border-amber-400/50'
             : 'bg-gradient-to-r from-amber-50/90 via-orange-50/80 to-rose-50/80 border-amber-300/70 hover:border-amber-400 shadow-sm shadow-amber-500/10'
@@ -245,14 +245,14 @@ export function HomeView({
                 key={action.id}
                 type="button"
                 onClick={action.onClick}
-                className={`flex flex-col items-center justify-center py-3 px-1 rounded-2xl border backdrop-blur-xl transition-all active:scale-95 cursor-pointer ${
+                className={`group card-interactive flex flex-col items-center justify-center py-3 px-1 rounded-2xl border backdrop-blur-xl cursor-pointer ${
                   darkMode
                     ? 'bg-white/5 border-white/10 hover:bg-white/10'
                     : 'bg-white/75 border-white/80 hover:bg-white shadow-sm shadow-indigo-950/5'
                 }`}
               >
                 <div
-                  className={`p-2.5 rounded-xl mb-1.5 bg-gradient-to-br ${action.gradient} text-white shadow-md`}
+                  className={`p-2.5 rounded-xl mb-1.5 bg-gradient-to-br ${action.gradient} text-white shadow-md transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3`}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
