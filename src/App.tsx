@@ -119,6 +119,10 @@ export function App() {
     setNotifications((prev) => prev.map((item) => ({ ...item, read: true })));
   };
 
+  const handleDismissNotification = (id: string) => {
+    setNotifications((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <MobilePhoneShell darkMode={darkMode}>
       {showSplash && (
@@ -188,6 +192,7 @@ export function App() {
                 notifications={notifications}
                 onMarkRead={handleMarkRead}
                 onMarkAllRead={handleMarkAllRead}
+                onDismissNotification={handleDismissNotification}
                 onTriggerPassportRenewal={() =>
                   handleOpenQuickService('passport-renew')
                 }
