@@ -64,8 +64,19 @@ export function TopHeader({
         </div>
       </div>
 
-      {/* Controls: EN/FR & Theme */}
+      {/* Controls: Status Pill, EN/FR & Theme */}
       <div className="flex items-center gap-1.5">
+        <span
+          className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold mr-1 ${
+            darkMode
+              ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25'
+              : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+          }`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          {language === 'en' ? 'GCKey Online' : 'CléGC en ligne'}
+        </span>
+
         <button
           type="button"
           onClick={onToggleLanguage}

@@ -131,7 +131,7 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
                   <button
                     type="button"
                     onClick={() => setQrCard(card)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold bg-white/20 hover:bg-white/30 backdrop-blur-md px-2.5 py-1 rounded-xl ring-1 ring-white/25 transition-colors cursor-pointer"
+                    className="btn-press inline-flex items-center gap-1 text-[11px] font-bold bg-white/20 hover:bg-white/30 backdrop-blur-md px-2.5 py-1 rounded-xl ring-1 ring-white/25 cursor-pointer"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     QR
@@ -139,7 +139,7 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedCard(card)}
-                    className="inline-flex items-center gap-0.5 text-[11px] font-bold bg-white text-slate-900 hover:bg-white/90 px-2.5 py-1 rounded-xl shadow-sm transition-colors cursor-pointer"
+                    className="btn-press btn-shimmer inline-flex items-center gap-0.5 text-[11px] font-bold bg-white text-slate-900 hover:bg-white/95 px-2.5 py-1 rounded-xl shadow-sm cursor-pointer"
                   >
                     {isEn ? 'Details' : 'Détails'}
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -153,9 +153,9 @@ export function WalletView({ language, darkMode }: WalletViewProps) {
 
       {/* Card Detail Modal */}
       {selectedCard && (
-        <div className="fixed sm:absolute inset-0 z-30 bg-black/55 backdrop-blur-sm flex items-end justify-center p-3">
+        <div className="fixed sm:absolute inset-0 z-30 bg-black/55 backdrop-blur-sm flex items-end md:items-center justify-center p-3">
           <div
-            className={`w-full rounded-3xl p-4 shadow-2xl border backdrop-blur-2xl ${
+            className={`animate-modal-pop w-full md:max-w-md rounded-3xl p-4 shadow-2xl border backdrop-blur-2xl ${
               darkMode
                 ? 'bg-slate-900/90 border-white/15 text-slate-100'
                 : 'bg-white/90 border-white text-slate-900'

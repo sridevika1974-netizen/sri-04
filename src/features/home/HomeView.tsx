@@ -154,13 +154,25 @@ export function HomeView({
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
               {isEn ? 'GCKey Verified' : 'CléGC vérifiée'}
             </span>
-            <h1 className="font-display text-xl font-extrabold mt-3 tracking-tight">
+            <h1 className="font-display text-xl md:text-2xl font-extrabold mt-3 tracking-tight">
               {isEn ? 'Welcome back,' : 'Bonjour,'}{' '}
               {citizenName.split(' ')[0]}
             </h1>
-            <p className="text-xs text-white/80 mt-0.5 font-medium">
+            <p className="text-xs text-white/85 mt-0.5 font-medium">
               {citizenProvince} • ID {CITIZEN_PROFILE.gckeyId}
             </p>
+
+            {/* Hero Pill Metrics */}
+            <div className="flex flex-wrap items-center gap-2 mt-3">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/20">
+                <Heart className="w-3 h-3 text-rose-200 fill-rose-200" />
+                {favoriteIds.length} {isEn ? 'Saved' : 'Favoris'}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/20">
+                <CalendarClock className="w-3 h-3 text-amber-200" />
+                {comparisonsCount} {isEn ? 'Comparisons' : 'Comparaisons'}
+              </span>
+            </div>
           </div>
           <button
             type="button"
