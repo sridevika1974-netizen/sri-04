@@ -15,6 +15,8 @@ import type { Language, TabId } from '../../types/civicard';
 interface HomeViewProps {
   language: Language;
   darkMode: boolean;
+  citizenName: string;
+  citizenProvince: string;
   onNavigate: (tab: TabId) => void;
   onOpenQuickService: (serviceId: string) => void;
 }
@@ -22,6 +24,8 @@ interface HomeViewProps {
 export function HomeView({
   language,
   darkMode,
+  citizenName,
+  citizenProvince,
   onNavigate,
   onOpenQuickService,
 }: HomeViewProps) {
@@ -78,10 +82,10 @@ export function HomeView({
             </span>
             <h1 className="font-display text-xl font-extrabold mt-3 tracking-tight">
               {isEn ? 'Welcome back,' : 'Bonjour,'}{' '}
-              {CITIZEN_PROFILE.fullName.split(' ')[0]}
+              {citizenName.split(' ')[0]}
             </h1>
             <p className="text-xs text-white/80 mt-0.5 font-medium">
-              {CITIZEN_PROFILE.province} • ID {CITIZEN_PROFILE.gckeyId}
+              {citizenProvince} • ID {CITIZEN_PROFILE.gckeyId}
             </p>
           </div>
           <button

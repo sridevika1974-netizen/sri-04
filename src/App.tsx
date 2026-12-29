@@ -7,6 +7,7 @@ import { HomeView } from './features/home/HomeView';
 import { WalletView } from './features/wallet/WalletView';
 import { ServicesView } from './features/services/ServicesView';
 import { InboxView } from './features/inbox/InboxView';
+import { AuthView, type AuthUser } from './features/auth/AuthView';
 import { INITIAL_NOTIFICATIONS } from './data/mockGovData';
 import type { GovNotification, Language, TabId } from './types/civicard';
 
@@ -19,6 +20,7 @@ export function App() {
   );
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [showSplash, setShowSplash] = useState(true);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
@@ -57,50 +59,68 @@ export function App() {
         onToggleDarkMode={() => setDarkMode((d) => !d)}
       />
 
-      <main className="flex-1 overflow-y-auto no-scrollbar relative">
-        {activeTab === 'home' && (
-          <HomeView
+      {!authUser ? (
+        <AuthView
+          language={language}
+          darkMode={darkMode}
+          onAuthenticated={(user) => {
+            setAuthUser(user);
+            setActiveTab('home');
+          }}
+        />
+      ) : (
+        <>
+          <main className="flex-1 overflow-y-auto no-scrollbar relative">
+            {activeTab === 'home' && (
+              <HomeView
+                language={language}
+                darkMode={darkMode}
+                citizenName={authUser.fullName}
+                citizenProvince={authUser.province}
+                onNavigate={setActiveTab}
+                onOpenQuickService={handleOpenQuickService}
+              />
+            )}
+
+            {activeTab === 'wallet' && (
+              <WalletView language={language} darkMode={darkMode} />
+            )}
+
+            {activeTab === 'services' && (
+              <ServicesView
+                language={language}
+                darkMode={darkMode}
+                initialServiceId={selectedServiceId}
+                onClearInitialService={() => setSelectedServiceId(null)}
+              />
+            )}
+
+            {activeTab === 'inbox' && (
+              <InboxView
+                language={language}
+                darkMode={darkMode}
+                citizenName={authUser.fullName}
+                citizenProvince={authUser.province}
+                notifications={notifications}
+                onMarkRead={handleMarkRead}
+                onMarkAllRead={handleMarkAllRead}
+                onTriggerPassportRenewal={() =>
+                  handleOpenQuickService('passport-renew')
+                }
+                onSignOut={() => setAuthUser(null)}
+              />
+            )}
+          </main>
+
+          <BottomNav
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            unreadCount={unreadCount}
             language={language}
             darkMode={darkMode}
-            onNavigate={setActiveTab}
-            onOpenQuickService={handleOpenQuickService}
           />
-        )}
-
-        {activeTab === 'wallet' && (
-          <WalletView language={language} darkMode={darkMode} />
-        )}
-
-        {activeTab === 'services' && (
-          <ServicesView
-            language={language}
-            darkMode={darkMode}
-            initialServiceId={selectedServiceId}
-            onClearInitialService={() => setSelectedServiceId(null)}
-          />
-        )}
-
-        {activeTab === 'inbox' && (
-          <InboxView
-            language={language}
-            darkMode={darkMode}
-            notifications={notifications}
-            onMarkRead={handleMarkRead}
-            onMarkAllRead={handleMarkAllRead}
-            onTriggerPassportRenewal={() =>
-              handleOpenQuickService('passport-renew')
-            }
-          />
-        )}
-      </main>
-
-      <BottomNav
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        unreadCount={unreadCount}
-        language={language}
-        darkMode={darkMode}
-      />
+        </>
+      )}
     </MobilePhoneShell>
   );
 }

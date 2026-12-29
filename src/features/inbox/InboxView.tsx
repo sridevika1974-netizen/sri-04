@@ -1,23 +1,29 @@
-import { CheckCheck, Lock, UserCheck, BellRing } from 'lucide-react';
+import { CheckCheck, Lock, UserCheck, BellRing, LogOut } from 'lucide-react';
 import { CITIZEN_PROFILE } from '../../data/mockGovData';
 import type { GovNotification, Language } from '../../types/civicard';
 
 interface InboxViewProps {
   language: Language;
   darkMode: boolean;
+  citizenName: string;
+  citizenProvince: string;
   notifications: GovNotification[];
   onMarkRead: (id: string) => void;
   onMarkAllRead: () => void;
   onTriggerPassportRenewal: () => void;
+  onSignOut: () => void;
 }
 
 export function InboxView({
   language,
   darkMode,
+  citizenName,
+  citizenProvince,
   notifications,
   onMarkRead,
   onMarkAllRead,
   onTriggerPassportRenewal,
+  onSignOut,
 }: InboxViewProps) {
   const isEn = language === 'en';
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -132,12 +138,12 @@ export function InboxView({
           <span className="text-slate-400">{isEn ? 'Citizen' : 'Citoyen'}</span>
           <span className="font-bold flex items-center gap-1">
             <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
-            {CITIZEN_PROFILE.fullName}
+            {citizenName}
           </span>
         </div>
         <div className="flex items-center justify-between text-xs">
           <span className="text-slate-400">{isEn ? 'Province' : 'Province'}</span>
-          <span className="font-semibold">{CITIZEN_PROFILE.province}</span>
+          <span className="font-semibold">{citizenProvince}</span>
         </div>
         <div className="flex items-center justify-between text-xs">
           <span className="text-slate-400">
@@ -145,6 +151,15 @@ export function InboxView({
           </span>
           <span className="font-semibold">{CITIZEN_PROFILE.lastLogin}</span>
         </div>
+
+        <button
+          type="button"
+          onClick={onSignOut}
+          className="w-full mt-2 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          {isEn ? 'Sign Out of GCKey' : 'Se déconnecter de CléGC'}
+        </button>
       </section>
     </div>
   );
