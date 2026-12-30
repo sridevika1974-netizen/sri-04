@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CiviCard</string>
+    <string name="title_activity_main">CiviCard</string>
+    <string name="package_name">ca.civicard.app</string>
+    <string name="custom_url_scheme">ca.civicard.app</string>
+</resources>
